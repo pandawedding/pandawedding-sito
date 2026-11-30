@@ -4,6 +4,7 @@ urlSlug: lago-di-como
 area: Lago di Como
 label: Lago di Como · Guida
 excerpt: Ville storiche a filo d’acqua, giardini botanici e montagne a picco sul lago. Tutto quello che serve sapere per sposarsi sul Lago di Como, raccontato da due fotografi e videomaker di Verona.
+metaDescription: "Ville storiche sull’acqua, giardini botanici e montagne: guida per sposarsi sul Lago di Como, raccontata da due fotografi e videomaker di Verona."
 cover: ../../../assets/photos/0044-bride-veil-baroque-staircase.jpg
 coverAlt: Sposa che scende la scalinata in marmo di una villa storica
 order: 4

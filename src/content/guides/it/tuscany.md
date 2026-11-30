@@ -4,6 +4,7 @@ urlSlug: toscana
 area: Toscana
 label: Firenze e Chianti · Guida
 excerpt: Castelli tra i vigneti, borghi di pietra e la luce dorata delle colline. Tutto quello che serve sapere per sposarsi a Firenze e nel Chianti, raccontato da due fotografi e videomaker di Verona.
+metaDescription: "Castelli tra i vigneti, borghi di pietra e luce dorata: guida per sposarsi a Firenze e nel Chianti, raccontata da due fotografi e videomaker di Verona."
 cover: ../../../assets/photos/0048-aerial-view-villa-vineyards.jpg
 coverAlt: Veduta dall’alto di una villa storica tra vigneti e cipressi
 order: 3

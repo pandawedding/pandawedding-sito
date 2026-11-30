@@ -3,6 +3,7 @@ couple: Giada e Luca
 title: Giada e Luca, Villa La Favorita
 label: Villa La Favorita · Estate
 excerpt: Il loro sì è nato tra i mattoni antichi e il parco secolare di Villa La Favorita, cornice perfetta per una festa che ha unito eleganza romantica e voglia di stare insieme senza freni.
+metaDescription: "Il loro sì tra i mattoni antichi e il parco secolare di Villa La Favorita: una festa di eleganza romantica e voglia di stare insieme."
 coverAlt: Gli sposi appoggiati a una Mercedes rossa d’epoca nel cortile di Villa La Favorita
 order: 1
 ---

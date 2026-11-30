@@ -41,7 +41,7 @@ export const planners: Record<Lang, PlannersCopy> = {
   en: {
     title: 'For Wedding Planners: Photo & Video Team in Italy',
     description:
-      'Wedding photographers and videographers based in Verona, working alongside wedding planners across Italy and abroad: one team for photo and film, a shared timeline and discreet coordination on the day.',
+      'Wedding photographers and videographers in Verona working with planners in Italy and abroad: one photo and film team, a shared timeline, discreet coordination.',
     kicker: 'For wedding planners',
     h1: ['One team for photo and film,', 'in tune with yours'],
     intro:
@@ -108,7 +108,7 @@ export const planners: Record<Lang, PlannersCopy> = {
   it: {
     title: 'Per i Wedding Planner: Fotografo e Videomaker in Italia',
     description:
-      'Fotografi e videomaker di matrimonio a Verona, al fianco dei wedding planner in tutta Italia e all’estero: un’unica squadra per foto e video, una timeline condivisa e un coordinamento discreto durante la giornata.',
+      'Fotografi e videomaker a Verona al fianco dei wedding planner in Italia e all’estero: un’unica squadra foto e video, timeline condivisa, coordinamento discreto.',
     kicker: 'Per i wedding planner',
     h1: ['Un’unica squadra per foto e video,', 'in sintonia con la vostra'],
     intro:

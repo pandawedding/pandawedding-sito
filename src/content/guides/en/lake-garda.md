@@ -4,6 +4,7 @@ urlSlug: lake-garda
 area: Lake Garda
 label: Lake Garda · Guide
 excerpt: Lakefront villas, lemon houses and stone villages. Everything you need to know about getting married on Lake Garda, from two wedding photographers and videographers based in Verona.
+metaDescription: "Lakefront villas, lemon houses and stone villages: a guide to getting married on Lake Garda, from wedding photographers and videographers in Verona."
 cover: ../../../assets/photos/0043-bride-groom-lawn-sunset.jpg
 coverAlt: Bride and groom walking hand in hand at sunset, hills in the background
 order: 1

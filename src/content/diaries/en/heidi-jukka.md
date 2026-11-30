@@ -3,6 +3,7 @@ couple: Heidi & Jukka
 title: Heidi & Jukka, Villa La Zambonina
 label: Villa La Zambonina · Early Autumn
 excerpt: From Finland to Verona for a luxury wedding lived entirely at the villa, between an Italian garden, a frescoed loggia and dinner under the lights. And the next day, brunch by the pool.
+metaDescription: "From Finland to Verona: a luxury wedding at the villa, with an Italian garden, a frescoed loggia, dinner under the lights and a poolside brunch."
 coverAlt: The bride’s hand with her engagement ring and a glass of bubbles, while getting ready
 order: 3
 ---

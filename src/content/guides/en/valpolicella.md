@@ -4,6 +4,7 @@ urlSlug: valpolicella
 area: Valpolicella
 label: Valpolicella · Guide
 excerpt: Venetian villas among the vineyards, historic wineries and hills just minutes from Verona. Everything you need to know about getting married in Valpolicella, from two wedding photographers and videographers based in Verona.
+metaDescription: "Venetian villas among the vineyards and historic wineries near Verona: a guide to getting married in Valpolicella, from local wedding photographers."
 cover: ../../../assets/photos/0017-bride-groom-staircase-historic-garden.jpg
 coverAlt: Bride and groom in front of the staircase of a historic villa
 order: 2

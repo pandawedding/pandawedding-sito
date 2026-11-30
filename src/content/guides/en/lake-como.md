@@ -4,6 +4,7 @@ urlSlug: lake-como
 area: Lake Como
 label: Lake Como · Guide
 excerpt: Historic villas at the water’s edge, botanical gardens and mountains plunging into the lake. Everything you need to know about getting married on Lake Como, from two wedding photographers and videographers based in Verona.
+metaDescription: "Historic villas on the water, botanical gardens and mountains: a guide to getting married on Lake Como, from wedding photographers based in Verona."
 cover: ../../../assets/photos/0044-bride-veil-baroque-staircase.jpg
 coverAlt: Bride walking down the marble staircase of a historic villa
 order: 4

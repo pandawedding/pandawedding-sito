@@ -11,6 +11,8 @@ const diaries = defineCollection({
     /** Etichetta location · stagione */
     label: z.string(),
     excerpt: z.string(),
+    /** Descrizione per Google (max 160 caratteri), non visibile; se manca si usa excerpt */
+    metaDescription: z.string().max(160).optional(),
     /** Film collegato (slug in src/data/films.ts), usato come copertina se mancano le foto */
     film: z.string().optional(),
     /** Testo alternativo della copertina (foto 01), senza i nomi degli sposi */
@@ -31,6 +33,8 @@ const guides = defineCollection({
       area: z.string(),
       label: z.string(),
       excerpt: z.string(),
+      /** Descrizione per Google (max 160 caratteri), non visibile; se manca si usa excerpt */
+      metaDescription: z.string().max(160).optional(),
       cover: image(),
       coverAlt: z.string(),
       order: z.number().default(0),

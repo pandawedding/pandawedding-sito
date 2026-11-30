@@ -44,7 +44,7 @@ export const services: Record<Lang, ServicesCopy> = {
   en: {
     title: 'Wedding Photo & Video Services in Verona',
     description:
-      'Wedding photo and video reportage from the preparations to the end of the day: couple shoot, private online gallery, drone footage and a wedding film edited to music. Based in Verona, across Italy and abroad.',
+      'Wedding photo and video from the preparations to the end of the day: couple shoot, online gallery, drone and a wedding film. Verona, all of Italy and abroad.',
     kicker: 'Services',
     h1: ['Wedding photographers and videographers', 'in Verona, across Italy and abroad'],
     intro:
@@ -176,7 +176,7 @@ export const services: Record<Lang, ServicesCopy> = {
   it: {
     title: 'Servizi Foto e Video Matrimonio a Verona',
     description:
-      'Reportage foto e video di matrimonio dalla preparazione al termine della giornata: shooting di coppia, gallery online, riprese con drone e film montato sulla musica. Fotografi e videomaker a Verona, in tutta Italia e all’estero.',
+      'Foto e video di matrimonio dalla preparazione a fine giornata: shooting di coppia, gallery online, drone e wedding film. Da Verona, in Italia e all’estero.',
     kicker: 'Servizi',
     h1: ['Fotografi e videomaker di matrimonio', 'a Verona, in Italia e all’estero'],
     intro:

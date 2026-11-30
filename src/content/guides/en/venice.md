@@ -4,6 +4,7 @@ urlSlug: venice
 area: Venice
 label: Venice · Guide
 excerpt: Palaces on the Grand Canal, quiet islands and a city without cars. Everything you need to know about a wedding or an elopement in Venice, from two wedding photographers and videographers based in Verona.
+metaDescription: "Palaces on the Grand Canal, quiet islands, no cars: a guide to a wedding or elopement in Venice, from wedding photographers and videographers in Verona."
 cover: ../../../assets/photos/0049-bride-veil-wind-field-black-white.jpg
 coverAlt: Bride with her veil billowing in the wind, in black and white
 order: 5

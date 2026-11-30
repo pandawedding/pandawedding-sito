@@ -16,7 +16,7 @@ export const ui = {
     skip: 'Skip to content',
     homeTitle: 'Verona Wedding Photographer & Videographer | PandA Wedding',
     description:
-      'Wedding photographers and filmmakers based in Verona, Italy. Editorial photography and cinematic wedding films, across Italy and at destination weddings worldwide.',
+      'Wedding photographers and filmmakers based in Verona, Italy: editorial photography and cinematic wedding films, across Italy and at destination weddings.',
     tagline: 'Italian Wedding Photographers and Videographers based in Verona',
     and: '&',
     nav: { films: 'Wedding Films', portfolio: 'Portfolio', diaries: 'Real Weddings', about: 'About Us', contact: 'Contact' },
@@ -163,6 +163,8 @@ export const ui = {
       kicker: 'Wedding guides',
       title: ['Where to get married', 'in Italy'],
       intro: 'Venues, light and practical tips for getting married in Verona and in some of the most beautiful places in Italy, from two wedding photographers and videographers based in Verona.',
+      // Solo per Google (max 160 caratteri)
+      metaDescription: 'Venues, light and practical tips for getting married in Verona and across Italy, from two wedding photographers and videographers based in Verona.',
       read: 'Read the guide',
       all: 'All the guides',
       ctaKicker: 'Getting married here?',
@@ -330,6 +332,8 @@ export const ui = {
       kicker: 'Guide al matrimonio',
       title: ['Dove sposarsi', 'in Italia'],
       intro: 'Location, luce e consigli pratici per sposarsi a Verona e in alcuni dei luoghi più belli d’Italia, raccontati da due fotografi e videomaker di Verona.',
+      // Solo per Google (max 160 caratteri)
+      metaDescription: 'Location, luce e consigli pratici per sposarsi a Verona e nei luoghi più belli d’Italia, raccontati da due fotografi e videomaker di Verona.',
       read: 'Leggi la guida',
       all: 'Tutte le guide',
       ctaKicker: 'Vi sposate qui?',

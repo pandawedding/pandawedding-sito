@@ -4,6 +4,7 @@ urlSlug: venezia
 area: Venezia
 label: Venezia · Guida
 excerpt: Palazzi sul Canal Grande, isole silenziose e una città senza auto. Tutto quello che serve sapere per un matrimonio o una fuga d’amore a Venezia, raccontato da due fotografi e videomaker di Verona.
+metaDescription: "Palazzi sul Canal Grande, isole silenziose e niente auto: guida al matrimonio o alla fuga d’amore a Venezia, da due fotografi e videomaker di Verona."
 cover: ../../../assets/photos/0049-bride-veil-wind-field-black-white.jpg
 coverAlt: Sposa con il velo che si gonfia nel vento, in bianco e nero
 order: 5

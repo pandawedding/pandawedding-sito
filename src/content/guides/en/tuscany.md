@@ -4,6 +4,7 @@ urlSlug: tuscany
 area: Tuscany
 label: Florence & Chianti · Guide
 excerpt: Castles among the vineyards, stone villages and the golden light of the hills. Everything you need to know about getting married in Florence and Chianti, from two wedding photographers and videographers based in Verona.
+metaDescription: "Castles among vineyards, stone villages and golden light: a guide to getting married in Florence and Chianti, from wedding photographers in Verona."
 cover: ../../../assets/photos/0048-aerial-view-villa-vineyards.jpg
 coverAlt: Aerial view of a historic villa among vineyards and cypresses
 order: 3

@@ -4,6 +4,7 @@ urlSlug: verona
 area: Verona
 label: Verona · Guide
 excerpt: The city of Romeo and Juliet, but also of the Arena, the Adige river and the hills. Everything you need to know about getting married in Verona, from two wedding photographers and videographers who live and work here.
+metaDescription: "Romeo and Juliet, the Arena, the Adige and the hills: a guide to getting married in Verona, from wedding photographers and videographers who live here."
 cover: ../../../assets/photos/0056-bride-twirling-skirt-sunset-groom.jpg
 coverAlt: Bride and groom embracing at sunset, with the plain in the background
 order: 0

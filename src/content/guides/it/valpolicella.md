@@ -4,6 +4,7 @@ urlSlug: valpolicella
 area: Valpolicella
 label: Valpolicella · Guida
 excerpt: Ville venete tra i vigneti, cantine storiche e colline a pochi minuti da Verona. Tutto quello che serve sapere per sposarsi in Valpolicella, raccontato da due fotografi e videomaker di Verona.
+metaDescription: "Ville venete tra i vigneti e cantine storiche a pochi minuti da Verona: guida per sposarsi in Valpolicella, da due fotografi e videomaker di Verona."
 cover: ../../../assets/photos/0017-bride-groom-staircase-historic-garden.jpg
 coverAlt: Sposi davanti alla scalinata di una villa storica
 order: 2

@@ -4,6 +4,7 @@ urlSlug: verona
 area: Verona
 label: Verona · Guida
 excerpt: La città di Romeo e Giulietta, ma anche dell’Arena, dell’Adige e delle colline. Tutto quello che serve sapere per sposarsi a Verona, raccontato da due fotografi e videomaker che qui vivono e lavorano.
+metaDescription: "Romeo e Giulietta, l’Arena, l’Adige e le colline: guida per sposarsi a Verona, raccontata da due fotografi e videomaker che qui vivono e lavorano."
 cover: ../../../assets/photos/0056-bride-twirling-skirt-sunset-groom.jpg
 coverAlt: Sposi abbracciati al tramonto, con la pianura sullo sfondo
 order: 0

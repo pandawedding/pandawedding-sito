@@ -3,6 +3,7 @@ couple: Donya e Kueni
 title: Donya e Kueni, Villa Arvedi
 label: Villa Arvedi · Inizio autunno
 excerpt: Un rito persiano nel cortile di Villa Arvedi, il taglio della torta in abiti nigeriani e due sposi che non hanno mai smesso di ridere. Il racconto di una giornata spontanea e felice, perfetta così.
+metaDescription: "Un rito persiano nel cortile di Villa Arvedi, il taglio della torta in abiti nigeriani e due sposi che non hanno mai smesso di ridere."
 coverAlt: Gli sposi sorridenti a braccia alzate sul viale di Villa Arvedi, con la villa e le colline sullo sfondo
 order: 4
 ---
