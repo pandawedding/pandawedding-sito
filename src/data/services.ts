@@ -306,3 +306,31 @@ export const services: Record<Lang, ServicesCopy> = {
     ctaText: 'Parliamo del vostro matrimonio.',
   },
 };
+
+// Brochure PDF di Servizi e FAQ (pagina di stampa src/pages/brochure-pdf/[lang].astro,
+// generata in locale con `npm run brochure:pdf`, mai pubblicata sul sito). Nessun prezzo.
+interface ServicesPdfCopy {
+  fileName: string;
+  docTitle: string;
+  // FAQ da non stampare (indici in services[lang].faq): "Quanto costano?" rimanda alla brochure stessa
+  skipFaq: number[];
+  contactsTitle: string;
+  website: string;
+}
+
+export const servicesPdf: Record<Lang, ServicesPdfCopy> = {
+  en: {
+    fileName: 'PandA-Wedding-services-faq.pdf',
+    docTitle: 'PandA Wedding · Services & FAQ',
+    skipFaq: [6],
+    contactsTitle: 'Contacts',
+    website: 'Website',
+  },
+  it: {
+    fileName: 'PandA-Wedding-servizi-faq.pdf',
+    docTitle: 'PandA Wedding · Servizi e FAQ',
+    skipFaq: [6],
+    contactsTitle: 'Contatti',
+    website: 'Sito web',
+  },
+};

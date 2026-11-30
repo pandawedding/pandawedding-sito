@@ -38,3 +38,6 @@ brochure/
 .codex/
 .impeccable/
 .posthog/
+
+# build temporaneo della brochure PDF (scripts/make-brochure-pdf.mjs)
+.brochure-build/

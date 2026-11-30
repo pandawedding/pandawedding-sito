@@ -1,0 +1,491 @@
+---
+// Pagina di stampa A4 per la brochure PDF di Servizi e FAQ.
+// Esiste solo con BROCHURE_PDF=1 (scripts/make-brochure-pdf.mjs) e in `npm run dev` per l'anteprima
+// (/brochure-pdf/en/, /brochure-pdf/it/): nel build normale non viene generata, quindi non va mai sul sito.
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+import { services, servicesPdf } from '../../data/services';
+import { site } from '../../data/site';
+import { ui, langs, type Lang } from '../../i18n';
+// Tutte le foto vengono dal Portfolio (src/assets/PORTFOLIO). Le pagine dei servizi hanno il riquadro
+// orizzontale, quindi lì vanno foto orizzontali.
+import coverImg from '../../assets/PORTFOLIO/0042-bride-groom-fireworks-embrace.jpg';
+import introImg from '../../assets/PORTFOLIO/0033-bride-groom-avenue-villa-arvedi.jpg';
+import closingImg from '../../assets/PORTFOLIO/0025-italian-garden-hedges-from-above.jpg';
+import photographyImg from '../../assets/PORTFOLIO/0020-bride-groom-bamboo-forest.jpg';
+import filmImg from '../../assets/PORTFOLIO/0007-bride-groom-embrace-red-fireworks-terrace.jpg';
+import photoFilmImg from '../../assets/PORTFOLIO/0045-bride-dancing-guests-motion-blur.jpg';
+import extrasImg from '../../assets/PORTFOLIO/0035-bride-bridesmaids-cushion-fight-frescoed-hall.jpg';
+import planningImg from '../../assets/PORTFOLIO/0003-aerial-view-villa-courtyard-sunset.jpg';
+
+// Nello stesso ordine dei servizi in src/data/services.ts
+const servicePhotos = [photographyImg, filmImg, photoFilmImg, extrasImg, planningImg];
+// Inquadratura delle foto verticali nel riquadro orizzontale (vuoto = centro)
+const servicePositions = ['', '', '', '', ''];
+
+export function getStaticPaths() {
+  if (!import.meta.env.DEV && !process.env.BROCHURE_PDF) return [];
+  return langs.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const t = ui[lang];
+const c = services[lang];
+const p = servicesPdf[lang];
+const faq = c.faq.filter((_, i) => !p.skipFaq.includes(i));
+
+const img = async (src: ImageMetadata, width = 1600) =>
+  (await getImage({ src, width: Math.min(width, src.width), format: 'jpg', quality: 82 })).src;
+
+const cover = await img(coverImg);
+const intro = await img(introImg, 1200);
+const closing = await img(closingImg);
+const serviceImgs = await Promise.all(c.services.map((s, i) => img(servicePhotos[i] ?? s.image)));
+
+const totalPages = 3 + c.services.length + 1;
+const whatsappNumber = site.phone.replace(/^\+39(\d{3})(\d{3})(\d+)$/, '+39 $1 $2 $3');
+const domain = new URL(Astro.site!).host;
+const insta = site.sameAs.find((u) => u.includes('instagram'))!;
+const instaHandle = '@' + new URL(insta).pathname.replaceAll('/', '');
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{p.docTitle}</title>
+    <style is:global>
+      @font-face {
+        font-family: 'Josefin Sans';
+        src: url('/fonts/josefin-sans-var.woff2') format('woff2');
+        font-weight: 100 700;
+      }
+      @font-face {
+        font-family: 'Amalfi Coast';
+        src: url('/fonts/amalfi_coast-webfont.woff2') format('woff2');
+      }
+      @page {
+        size: A4;
+        margin: 0;
+      }
+      :root {
+        --accent: #ff4040;
+        --bg: #0b0b0c;
+        --bg-raised: #151517;
+        --fg: #f5f5f7;
+        --fg-muted: #a1a1a6;
+        --line: rgb(245 245 247 / 0.14);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      body {
+        background: var(--bg);
+        color: var(--fg);
+        font-family: 'Josefin Sans', sans-serif;
+        font-weight: 300;
+        font-size: 10.5pt;
+        line-height: 1.55;
+      }
+      .page {
+        position: relative;
+        width: 210mm;
+        height: 297mm;
+        overflow: hidden;
+        background: var(--bg);
+        break-after: page;
+      }
+      .page:last-child {
+        break-after: auto;
+      }
+      .accent {
+        color: var(--accent);
+      }
+      .script {
+        font-family: 'Amalfi Coast', cursive;
+        font-weight: 400;
+        line-height: 1;
+        white-space: nowrap;
+      }
+      .label {
+        font-size: 8pt;
+        font-weight: 500;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+      .title {
+        font-size: 25pt;
+        line-height: 1.08;
+        font-weight: 300;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      .muted {
+        color: var(--fg-muted);
+      }
+      .photo {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 6px;
+      }
+      .folio {
+        position: absolute;
+        left: 18mm;
+        right: 18mm;
+        bottom: 11mm;
+        display: flex;
+        justify-content: space-between;
+        font-size: 7pt;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        color: var(--fg-muted);
+      }
+
+      /* Copertina */
+      .cover img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .cover::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to bottom, rgb(11 11 12 / 0.55) 0%, rgb(11 11 12 / 0) 28%, rgb(11 11 12 / 0) 45%, rgb(11 11 12 / 0.92) 82%, var(--bg) 100%);
+      }
+      .cover-top,
+      .cover-bottom {
+        position: absolute;
+        left: 18mm;
+        right: 18mm;
+        z-index: 1;
+      }
+      .cover-top {
+        top: 16mm;
+        text-align: center;
+      }
+      .cover-top .script {
+        font-size: 34pt;
+      }
+      .cover-bottom {
+        bottom: 22mm;
+      }
+      .cover-bottom h1 {
+        font-size: 38pt;
+        line-height: 1;
+        font-weight: 300;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      .cover-bottom .label {
+        margin-bottom: 7mm;
+      }
+      .cover-bottom .docname {
+        margin-top: 9mm;
+        padding-top: 5mm;
+        border-top: 1px solid var(--line);
+        font-size: 8pt;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        color: var(--fg-muted);
+      }
+
+      /* Presentazione */
+      .intro {
+        padding: 24mm 18mm 0;
+      }
+      .intro .title {
+        margin-top: 5mm;
+      }
+      .intro .lead {
+        margin-top: 8mm;
+        font-size: 12.5pt;
+        line-height: 1.6;
+      }
+      .intro-photo {
+        margin-top: 12mm;
+        height: 112mm;
+      }
+      .index {
+        margin-top: 10mm;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 4mm;
+        border-top: 1px solid var(--line);
+        padding-top: 5mm;
+        font-size: 7.5pt;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+      }
+      .index b {
+        display: block;
+        font-weight: 500;
+        color: var(--accent);
+        margin-bottom: 1mm;
+      }
+
+      /* Servizi */
+      .service {
+        padding: 16mm 18mm 0;
+      }
+      .service-photo {
+        height: 128mm;
+      }
+      .service .label {
+        margin-top: 9mm;
+      }
+      .service .title {
+        margin-top: 3mm;
+      }
+      .service .lead {
+        margin-top: 5mm;
+        font-size: 11.5pt;
+        font-weight: 400;
+      }
+      .service .text {
+        margin-top: 3mm;
+      }
+      .service h3 {
+        margin-top: 5mm;
+        font-size: 10pt;
+        font-weight: 500;
+      }
+      .points {
+        list-style: none;
+        margin-top: 4mm;
+        display: grid;
+        gap: 1.8mm;
+      }
+      .points.two {
+        grid-template-columns: 1fr 1fr;
+        column-gap: 8mm;
+      }
+      .points li {
+        display: flex;
+        gap: 2.5mm;
+        line-height: 1.45;
+      }
+      .points li::before {
+        content: '—';
+        color: var(--accent);
+        flex: none;
+      }
+
+      /* FAQ */
+      .faq {
+        padding: 22mm 18mm 0;
+      }
+      .faq .title {
+        margin-top: 4mm;
+      }
+      .faq dl {
+        margin-top: 10mm;
+        border-top: 1px solid var(--line);
+      }
+      .faq dt {
+        padding-top: 5mm;
+        font-size: 12pt;
+        font-weight: 400;
+      }
+      .faq dt::before {
+        content: '+ ';
+        color: var(--accent);
+      }
+      .faq dd {
+        padding: 1.5mm 0 5mm;
+        border-bottom: 1px solid var(--line);
+        color: var(--fg-muted);
+      }
+
+      /* Chiusura e contatti */
+      .closing img {
+        position: absolute;
+        inset: 0 0 auto;
+        width: 100%;
+        height: 150mm;
+        object-fit: cover;
+      }
+      .closing::before {
+        content: '';
+        position: absolute;
+        inset: 0 0 auto;
+        height: 151mm;
+        z-index: 1;
+        background: linear-gradient(to bottom, rgb(11 11 12 / 0) 55%, var(--bg) 100%);
+      }
+      .closing-body {
+        position: absolute;
+        left: 18mm;
+        right: 18mm;
+        top: 132mm;
+        z-index: 2;
+      }
+      .closing-body .title {
+        font-size: 23pt;
+      }
+      .closing-body .lead {
+        margin-top: 4mm;
+        font-size: 13pt;
+      }
+      .contacts {
+        margin-top: 12mm;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 7mm 10mm;
+        border-top: 1px solid var(--line);
+        padding-top: 8mm;
+      }
+      .contacts .label {
+        display: block;
+        margin-bottom: 1.5mm;
+      }
+      .contacts a {
+        color: var(--fg);
+        text-decoration: none;
+        font-size: 12pt;
+        font-weight: 400;
+      }
+      .sign {
+        position: absolute;
+        left: 18mm;
+        right: 18mm;
+        bottom: 20mm;
+        z-index: 2;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+      }
+      .sign .script {
+        font-size: 26pt;
+      }
+      .sign .company {
+        text-align: right;
+        font-size: 7.5pt;
+        line-height: 1.6;
+        color: var(--fg-muted);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 1. Copertina -->
+    <section class="page cover">
+      <img src={cover} alt="" />
+      <div class="cover-top">
+        <span class="script"><span class="accent">P</span>and<span class="accent">A</span> Wedding</span>
+      </div>
+      <div class="cover-bottom">
+        <p class="label">{t.tagline}</p>
+        <h1>
+          {t.hero.title[0]} {t.hero.title[1]} <span class="accent">{t.hero.title[2]}</span><br />
+          {t.hero.title[3]} <span class="accent">{t.hero.title[4]}</span>
+        </h1>
+        <p class="docname">{c.kicker} · {c.faqTitle}</p>
+      </div>
+    </section>
+
+    <!-- 2. Presentazione e indice -->
+    <section class="page intro">
+      <p class="label">{c.kicker}</p>
+      <h2 class="title">{c.h1[0]} <span class="accent">{c.h1[1]}</span></h2>
+      <p class="lead">{c.intro}</p>
+      <div class="intro-photo"><img class="photo" src={intro} alt="" /></div>
+      <div class="index">
+        {
+          c.services.map((s) => {
+            const [num, name] = s.kicker.split(' · ');
+            return (
+              <span>
+                <b>{num}</b>
+                {name}
+              </span>
+            );
+          })
+        }
+      </div>
+      <div class="folio"><span>{site.name}</span><span>02 / {String(totalPages).padStart(2, '0')}</span></div>
+    </section>
+
+    <!-- 3–7. Un servizio per pagina -->
+    {
+      c.services.map((s, i) => (
+        <section class="page service">
+          <div class="service-photo">
+            <img class="photo" src={serviceImgs[i]} alt="" style={servicePositions[i] && `object-position: ${servicePositions[i]}`} />
+          </div>
+          <p class="label">{s.kicker}</p>
+          <h2 class="title">
+            {s.title[0]} <span class="accent">{s.title[1]}</span>
+          </h2>
+          <p class="lead">{s.lead}</p>
+          <p class="text muted">{s.text}</p>
+          {s.pointsTitle && <h3>{s.pointsTitle}</h3>}
+          <ul class:list={['points', s.points.length > 5 && 'two']}>
+            {s.points.map((pt) => (
+              <li>{pt}</li>
+            ))}
+          </ul>
+          <div class="folio">
+            <span>{site.name}</span>
+            <span>
+              {String(i + 3).padStart(2, '0')} / {String(totalPages).padStart(2, '0')}
+            </span>
+          </div>
+        </section>
+      ))
+    }
+
+    <!-- FAQ -->
+    <section class="page faq">
+      <p class="label">FAQ</p>
+      <h2 class="title">{c.faqTitle}</h2>
+      <dl>
+        {
+          faq.map(([q, a]) => (
+            <>
+              <dt>{q}</dt>
+              <dd>{a}</dd>
+            </>
+          ))
+        }
+      </dl>
+      <div class="folio">
+        <span>{site.name}</span><span>{String(totalPages - 1).padStart(2, '0')} / {String(totalPages).padStart(2, '0')}</span>
+      </div>
+    </section>
+
+    <!-- Chiusura e contatti -->
+    <section class="page closing">
+      <img src={closing} alt="" />
+      <div class="closing-body">
+        <p class="title">{c.ctaTitle[0]} <span class="accent">{c.ctaTitle[1]}</span></p>
+        <p class="lead muted">{c.ctaText}</p>
+        <div class="contacts">
+          <div><span class="label">Email</span><a href={`mailto:${site.email}`}>{site.email}</a></div>
+          <div><span class="label">WhatsApp</span><a href={site.whatsapp}>{whatsappNumber}</a></div>
+          <div><span class="label">{p.website}</span><a href={Astro.site!.href}>{domain}</a></div>
+          <div><span class="label">Instagram</span><a href={insta}>{instaHandle}</a></div>
+        </div>
+      </div>
+      <div class="sign">
+        <span class="script"><span class="accent">P</span>and<span class="accent">A</span> Wedding</span>
+        <p class="company">
+          {site.company.name}<br />
+          {site.company.street}, {site.company.city}<br />
+          {t.footer.vat} {site.company.vat}
+        </p>
+      </div>
+    </section>
+  </body>
+</html>
