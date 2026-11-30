@@ -262,6 +262,7 @@ const films = getFilms(lang);
       });
       if (!res.ok) throw new Error(String(res.status));
       requestForm.reset();
+      requestForm.film.value = ''; // reset() non svuota i campi nascosti
       filmNote.hidden = true;
       status.textContent = requestForm.dataset.msgSent!;
       document.dispatchEvent(new CustomEvent('film_request'));
