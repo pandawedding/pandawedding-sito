@@ -1,0 +1,15 @@
+// Worker dei redirect 301 del lancio (vedi redirects/index.ts). NON pubblicarlo prima del lancio:
+// i domini qui sotto devono essere già su Cloudflare (nameserver cambiati su Hover e su Aruba).
+// Pubblicazione: npx wrangler deploy -c redirects/wrangler.jsonc
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "pandawedding-redirects",
+  "main": "index.ts",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "pandabrosproductions.com", "custom_domain": true },
+    { "pattern": "www.pandabrosproductions.com", "custom_domain": true },
+    { "pattern": "pandawedding.it", "custom_domain": true }
+  ]
+}
