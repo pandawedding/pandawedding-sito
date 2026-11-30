@@ -5,6 +5,7 @@ import ScrollRow from '../ScrollRow.astro';
 import { getFilms } from '../../data/films';
 import { getLang, ui } from '../../i18n';
 import { site } from '../../data/site';
+import { legalPath } from '../../data/legal';
 
 const lang = getLang(Astro.currentLocale);
 const t = ui[lang];
@@ -153,6 +154,10 @@ const films = getFilms(lang);
           <WhatsAppLink position="full film" class="max-md:hidden" />
         </div>
         <p data-film-note class="text-sm text-fg-muted sm:col-span-2 md:col-span-1 lg:col-span-2" hidden></p>
+        <p class="text-xs text-fg-muted sm:col-span-2 md:col-span-1 lg:col-span-2">
+          {t.contact.privacy[0]}{' '}
+          <a href={legalPath.privacy[lang]} class="underline underline-offset-2 hover:text-fg">{t.contact.privacy[1]}</a>.
+        </p>
         <p data-form-status role="status" aria-live="polite" class="text-sm text-fg sm:col-span-2 md:col-span-1 lg:col-span-2 empty:hidden"></p>
         <!-- Honeypot antispam: invisibile alle persone -->
         <label class="absolute -left-[9999px]" aria-hidden="true">

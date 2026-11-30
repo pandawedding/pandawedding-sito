@@ -45,16 +45,16 @@ export const legal: Record<LegalPage, Record<Lang, LegalCopy>> = {
         {
           title: 'Quali dati raccogliamo',
           body: [
-            '— Dati che ci inviate voi: nome, email, data e luogo del matrimonio, telefono, wedding planner e messaggio, quando compilate il modulo contatti; la sola email, quando chiedete la brochure; quello che ci scrivete per email o WhatsApp.',
+            '— Dati che ci inviate voi: nome, email, data e luogo del matrimonio, telefono, wedding planner e messaggio, quando compilate il modulo contatti; nome, luogo del matrimonio ed email, quando chiedete di vedere un film completo; la sola email, quando chiedete la brochure; quello che ci scrivete per email o WhatsApp.',
             '— Dati tecnici di navigazione: indirizzo IP, tipo di browser e pagine visitate, registrati automaticamente dai server che ospitano il sito per farlo funzionare e proteggerlo.',
-            '— Statistiche di visita, solo se le accettate nel banner dei cookie: pagine viste, provenienza della visita, scorrimento della pagina e click sui bottoni principali. Non inviamo mai a questo servizio nome, email o telefono.',
+            '— Statistiche di visita, solo se le accettate nel banner dei cookie: pagine viste, provenienza della visita, scorrimento della pagina, click sui bottoni principali ed eventuali errori tecnici della pagina. Non inviamo mai a questo servizio nome, email o telefono.',
           ],
         },
         {
           title: 'Perché li usiamo',
           body: [
             '— Per rispondere alle vostre richieste e preparare un preventivo: è una misura precontrattuale richiesta da voi (art. 6.1.b GDPR).',
-            '— Per inviarvi la brochure che avete chiesto (art. 6.1.b GDPR).',
+            '— Per inviarvi la brochure o il film completo che avete chiesto (art. 6.1.b GDPR).',
             '— Per far funzionare il sito e tenerlo sicuro: è un nostro legittimo interesse (art. 6.1.f GDPR).',
             '— Per capire come viene usato il sito e migliorarlo, solo con il vostro consenso, che potete revocare in qualsiasi momento (art. 6.1.a GDPR).',
             '— Se diventate nostri clienti, per gli obblighi fiscali e contabili (art. 6.1.c GDPR).',
@@ -63,7 +63,7 @@ export const legal: Record<LegalPage, Record<Lang, LegalCopy>> = {
         {
           title: 'Per quanto tempo li conserviamo',
           body: [
-            '— Richieste di contatto e di brochure che non diventano un contratto: fino a 24 mesi.',
+            '— Richieste di contatto, di brochure e di film che non diventano un contratto: fino a 24 mesi.',
             '— Dati legati a un contratto: per 10 anni, come previsto dalla normativa fiscale.',
             '— Statistiche di visita: per un massimo di 24 mesi.',
           ],
@@ -115,16 +115,16 @@ export const legal: Record<LegalPage, Record<Lang, LegalCopy>> = {
         {
           title: 'What data we collect',
           body: [
-            '— Data you send us: name, email, wedding date and location, phone, wedding planner and message, when you fill in the contact form; only your email, when you ask for the brochure; whatever you write to us by email or WhatsApp.',
+            '— Data you send us: name, email, wedding date and location, phone, wedding planner and message, when you fill in the contact form; names, wedding location and email, when you ask to see a full film; only your email, when you ask for the brochure; whatever you write to us by email or WhatsApp.',
             '— Technical browsing data: IP address, browser type and pages visited, recorded automatically by the servers hosting the website to run and protect it.',
-            '— Visit statistics, only if you accept them in the cookie banner: pages viewed, where the visit came from, page scrolling and clicks on the main buttons. We never send your name, email or phone to this service.',
+            '— Visit statistics, only if you accept them in the cookie banner: pages viewed, where the visit came from, page scrolling, clicks on the main buttons and any technical errors on the page. We never send your name, email or phone to this service.',
           ],
         },
         {
           title: 'Why we use it',
           body: [
             '— To reply to your requests and prepare a quote: a pre-contractual step you asked for (art. 6.1.b GDPR).',
-            '— To send you the brochure you requested (art. 6.1.b GDPR).',
+            '— To send you the brochure or the full film you requested (art. 6.1.b GDPR).',
             '— To run the website and keep it secure: our legitimate interest (art. 6.1.f GDPR).',
             '— To understand how the website is used and improve it, only with your consent, which you can withdraw at any time (art. 6.1.a GDPR).',
             '— If you become our clients, for tax and accounting obligations (art. 6.1.c GDPR).',
@@ -133,7 +133,7 @@ export const legal: Record<LegalPage, Record<Lang, LegalCopy>> = {
         {
           title: 'How long we keep it',
           body: [
-            '— Contact and brochure requests that do not lead to a contract: up to 24 months.',
+            '— Contact, brochure and film requests that do not lead to a contract: up to 24 months.',
             '— Data related to a contract: 10 years, as required by Italian tax law.',
             '— Visit statistics: up to 24 months.',
           ],
@@ -176,7 +176,7 @@ export const legal: Record<LegalPage, Record<Lang, LegalCopy>> = {
     it: {
       title: 'Cookie policy',
       description: 'Quali cookie e strumenti simili usa il sito di PandA Wedding e come gestirli.',
-      updated: 'Ultimo aggiornamento: 3 novembre 2026',
+      updated: 'Ultimo aggiornamento: 30 novembre 2026',
       intro:
         'I cookie sono piccoli file che un sito salva nel browser; strumenti simili, come la memoria locale del browser (localStorage), servono allo stesso scopo. Qui trovate quelli che usiamo e come scegliere.',
       sections: [
@@ -186,12 +186,13 @@ export const legal: Record<LegalPage, Record<Lang, LegalCopy>> = {
             'Servono a far funzionare il sito e non richiedono consenso. Restano nel vostro browser e non ci permettono di identificarvi.',
             '— lang (localStorage): ricorda la lingua scelta con il selettore EN | IT.',
             '— consent (localStorage): ricorda se avete accettato o rifiutato le statistiche.',
+            '— vimeo-consent (sessionStorage): ricorda che avete già avviato un trailer, fino alla chiusura della scheda.',
           ],
         },
         {
           title: 'Statistiche, solo con il vostro consenso',
           body: [
-            'Se accettate nel banner, usiamo PostHog, con server nell’Unione Europea, per capire quali pagine vengono viste, da dove arrivano le visite e quali bottoni vengono usati. Non raccogliamo nome, email o telefono e non usiamo questi dati per pubblicità.',
+            'Se accettate nel banner, usiamo PostHog, con server nell’Unione Europea, per capire quali pagine vengono viste, da dove arrivano le visite, quali bottoni vengono usati ed eventuali errori tecnici della pagina. Non raccogliamo nome, email o telefono e non usiamo questi dati per pubblicità.',
             '— ph_…_posthog (cookie e localStorage): identificativo casuale della visita, durata fino a 12 mesi.',
             'Se rifiutate, PostHog non viene nemmeno caricato.',
           ],
@@ -215,7 +216,7 @@ export const legal: Record<LegalPage, Record<Lang, LegalCopy>> = {
     en: {
       title: 'Cookie policy',
       description: 'Which cookies and similar tools the PandA Wedding website uses, and how to manage them.',
-      updated: 'Last updated: 3 November 2026',
+      updated: 'Last updated: 30 November 2026',
       intro:
         'Cookies are small files a website saves in your browser; similar tools, such as the browser’s local storage, serve the same purpose. Here you can find the ones we use and how to choose.',
       sections: [
@@ -225,12 +226,13 @@ export const legal: Record<LegalPage, Record<Lang, LegalCopy>> = {
             'They make the website work and do not need consent. They stay in your browser and do not let us identify you.',
             '— lang (localStorage): remembers the language you chose with the EN | IT switch.',
             '— consent (localStorage): remembers whether you accepted or declined statistics.',
+            '— vimeo-consent (sessionStorage): remembers that you already started a trailer, until you close the tab.',
           ],
         },
         {
           title: 'Statistics, only with your consent',
           body: [
-            'If you accept in the banner, we use PostHog, with servers in the European Union, to understand which pages are viewed, where visits come from and which buttons are used. We do not collect your name, email or phone and we do not use this data for advertising.',
+            'If you accept in the banner, we use PostHog, with servers in the European Union, to understand which pages are viewed, where visits come from, which buttons are used and any technical errors on the page. We do not collect your name, email or phone and we do not use this data for advertising.',
             '— ph_…_posthog (cookie and localStorage): a random visit identifier, kept for up to 12 months.',
             'If you decline, PostHog is not even loaded.',
           ],
