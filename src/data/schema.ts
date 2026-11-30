@@ -14,6 +14,8 @@ export function baseSchema(origin: URL, lang: Lang, image?: string) {
       '@type': ['LocalBusiness', 'ProfessionalService'],
       '@id': businessId(origin),
       name: site.name,
+      // Nome precedente (vecchio sito e scheda Google): aiuta Google a collegare i due marchi
+      alternateName: 'Panda Bros. Productions',
       legalName: site.company.name,
       description: ui[lang].description,
       url,
