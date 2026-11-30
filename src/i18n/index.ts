@@ -38,7 +38,7 @@ export const ui = {
     },
     hero: {
       alt: 'Aerial view of Villa Arvedi and its Italian garden, among the vineyards and hills of Valpantena near Verona',
-      ogAlt: 'Bride and groom running hand in hand across a lawn at sunset, in front of a historic villa',
+      ogAlt: 'Bride holding a bouquet of white and peach roses',
       title: ['Stories made', 'to be', 'felt,', 'not simply', 'remembered'],
       films: 'Our films',
       soundOn: 'Sound on',
@@ -208,7 +208,7 @@ export const ui = {
     },
     hero: {
       alt: 'Villa Arvedi e il suo giardino all’italiana visti dal drone, tra i vigneti e le colline della Valpantena vicino a Verona',
-      ogAlt: 'Sposi che corrono mano nella mano su un prato al tramonto, davanti a una villa storica',
+      ogAlt: 'Sposa con un bouquet di rose bianche e color pesca',
       title: ['Storie', 'da', 'vivere,', 'non solo da', 'ricordare'],
       films: 'I nostri film',
       soundOn: 'Audio',
