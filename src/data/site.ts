@@ -8,8 +8,13 @@ export const site = {
   email: 'info@pandawedding.it',
   whatsapp: 'https://wa.me/393489538074',
   phone: '+393489538074',
-  // Profili social (Instagram, Facebook, Vimeo...) per i dati strutturati: da avere dal proprietario
-  sameAs: [] as string[],
+  // Profili ufficiali per i dati strutturati (sameAs): Google li usa per collegare il marchio.
+  // La scheda Google è indicata con il suo cid, che non cambia se la scheda viene rinominata.
+  sameAs: [
+    'https://www.instagram.com/pandawedding.it/',
+    'https://www.facebook.com/pandawedding.it/',
+    'https://www.google.com/maps?cid=9237137871559539837',
+  ] as string[],
   company: {
     name: 'Panda Bros. Productions di Molinaroli Alberto',
     street: 'Via Pontesello 9',
