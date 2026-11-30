@@ -279,7 +279,7 @@ const fields = [
     button.disabled = true;
     status.textContent = form.dataset.msgSending!;
     try {
-      // TODO: endpoint serverless (Resend) ancora da creare
+      // Worker di Cloudflare (worker/index.ts): invia la richiesta ai titolari con Resend
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -311,7 +311,7 @@ const fields = [
     button.disabled = true;
     brochureStatus.textContent = brochure.dataset.msgSending!;
     try {
-      // TODO: endpoint serverless (Resend) ancora da creare: avvisa i titolari, che mandano la brochure di persona
+      // Stesso Worker: avvisa i titolari, che mandano la brochure di persona
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

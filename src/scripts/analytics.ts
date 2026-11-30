@@ -103,6 +103,10 @@ document.addEventListener('click', (e) => {
 // Primo campo compilato del modulo contatti (una volta sola, senza il contenuto)
 document.getElementById('contact-form')?.addEventListener('input', () => track('contact_form_start'), { once: true });
 
+// Invii riusciti (eventi lanciati da Contact.astro): nessun dato del modulo nelle proprietà
+document.addEventListener('contact_form_submit', () => track('contact_form_submit'));
+document.addEventListener('brochure_request', () => track('brochure_request'));
+
 // Scorrimento delle righe orizzontali (una volta per riga)
 document.querySelectorAll<HTMLElement>('[data-row]').forEach((row) => {
   const scroller = row.querySelector<HTMLElement>('.track');

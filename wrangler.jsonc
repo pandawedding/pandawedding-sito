@@ -7,7 +7,13 @@
   // Indirizzo di prova *.workers.dev e anteprime dei rami sempre attivi
   "workers_dev": true,
   "preview_urls": true,
+  // Codice solo per /api/* (form contatti e brochure con Resend); il resto sono file statici
+  "main": "worker/index.ts",
   "assets": {
-    "directory": "./dist"
-  }
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  // Log del Worker visibili su Cloudflare (Observability): solo errori, mai dati del form
+  "observability": { "enabled": true }
 }

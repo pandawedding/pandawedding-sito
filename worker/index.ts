@@ -1,0 +1,117 @@
+// Worker di Cloudflare davanti ai file statici: gestisce solo /api/* (vedi run_worker_first in wrangler.jsonc).
+// POST /api/contact: richiesta dal form contatti (type "inquiry") o della brochure (type "brochure"),
+// inviata ai titolari con Resend. Nessun dato personale nei log.
+
+interface Env {
+  ASSETS: { fetch: (request: Request) => Promise<Response> };
+  RESEND_API_KEY?: string; // segreto su Cloudflare (Settings → Variables and Secrets)
+  CONTACT_TO?: string; // facoltativo: destinatario diverso da info@
+}
+
+const TO = 'info@pandawedding.it';
+const FROM = 'PandA Wedding <sito@pandawedding.it>';
+const MAX_BODY = 20_000; // byte: il form ne usa molti meno
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// Campi del form (nomi come in Contact.astro) con l'etichetta usata nell'email ai titolari
+const FIELDS = [
+  ['names', 'Nomi'],
+  ['email', 'Email'],
+  ['date', 'Data del matrimonio'],
+  ['venue', 'Location'],
+  ['phone', 'Telefono'],
+  ['planner', 'Wedding planner'],
+  ['message', 'Messaggio'],
+] as const;
+type FieldName = (typeof FIELDS)[number][0];
+
+const json = (status: number, body: Record<string, unknown>) =>
+  new Response(JSON.stringify(body), {
+    status,
+    headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+  });
+
+// Testo pulito: niente caratteri di controllo (tranne gli a capo nel messaggio) e lunghezza massima
+const clean = (v: unknown, max: number, multiline = false) =>
+  typeof v === 'string'
+    ? v
+        .replace(multiline ? /[^\S\n]+/g : /\s+/g, ' ')
+        .replace(/[\u0000-\u0009\u000B-\u001F\u007F]/g, '')
+        .trim()
+        .slice(0, max)
+    : '';
+
+async function handleContact(request: Request, env: Env): Promise<Response> {
+  if (request.method !== 'POST') return json(405, { error: 'method' });
+
+  // Solo dal sito stesso: l'Origin deve coincidere con l'host della richiesta
+  const origin = request.headers.get('Origin');
+  if (!origin || new URL(origin).host !== new URL(request.url).host) return json(403, { error: 'origin' });
+
+  const raw = await request.text();
+  if (raw.length > MAX_BODY) return json(413, { error: 'size' });
+  let data: Record<string, unknown>;
+  try {
+    data = JSON.parse(raw);
+  } catch {
+    return json(400, { error: 'json' });
+  }
+
+  // Honeypot compilato = bot: risposta positiva ma nessun invio
+  if (clean(data.company, 200)) return json(200, { ok: true });
+
+  const type = data.type === 'brochure' ? 'brochure' : 'inquiry';
+  const lang = data.lang === 'it' ? 'it' : 'en';
+  const f = Object.fromEntries(
+    FIELDS.map(([name]) => [name, clean(data[name], name === 'message' ? 5000 : 200, name === 'message')]),
+  ) as Record<FieldName, string>;
+
+  if (!EMAIL_RE.test(f.email)) return json(400, { error: 'email' });
+  if (type === 'inquiry' && (!f.names || !f.venue || !f.message)) return json(400, { error: 'required' });
+
+  if (!env.RESEND_API_KEY) {
+    console.error('RESEND_API_KEY mancante: richiesta non inviata');
+    return json(500, { error: 'config' });
+  }
+
+  const language = lang === 'it' ? 'italiano' : 'inglese';
+  const subject =
+    type === 'brochure'
+      ? `Richiesta brochure: ${f.email}`
+      : `Nuova richiesta: ${f.names} · ${f.venue}${f.date ? ` · ${f.date}` : ''}`;
+  const text =
+    type === 'brochure'
+      ? `Richiesta della brochure dal sito (pagina in ${language}).\n\nEmail: ${f.email}\n\nLa brochure va inviata di persona: rispondi a questa email.`
+      : `Nuova richiesta dal form contatti del sito (pagina in ${language}).\n\n` +
+        FIELDS.filter(([name]) => name !== 'message' && f[name])
+          .map(([name, label]) => `${label}: ${f[name]}`)
+          .join('\n') +
+        `\n\nMessaggio:\n${f.message}\n\nRispondi a questa email per scrivere direttamente alla coppia.`;
+
+  const res = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ from: FROM, to: [env.CONTACT_TO || TO], reply_to: f.email, subject, text }),
+  });
+  if (!res.ok) {
+    // Solo lo stato: il corpo dell'errore di Resend può riportare l'indirizzo
+    console.error(`Resend ha risposto ${res.status}`);
+    return json(502, { error: 'send' });
+  }
+  return json(200, { ok: true });
+}
+
+export default {
+  async fetch(request: Request, env: Env): Promise<Response> {
+    const { pathname } = new URL(request.url);
+    if (pathname === '/api/contact') {
+      try {
+        return await handleContact(request, env);
+      } catch {
+        return json(500, { error: 'server' });
+      }
+    }
+    if (pathname.startsWith('/api/')) return json(404, { error: 'not_found' });
+    return env.ASSETS.fetch(request);
+  },
+};
