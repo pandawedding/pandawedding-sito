@@ -67,10 +67,13 @@ const sources: FilmSource[] = [
     preview: '/videos/preview-daniel-josiane.mp4',
   },
   {
-    // TODO: descrizione da scrivere
     slug: 'jasmine-daniel',
     names: ['Jasmine', 'Daniel'],
     location: { en: 'Villa Arvedi · Verona', it: 'Villa Arvedi · Verona' },
+    text: {
+      en: 'Pink peonies, a sage-green suit and a yes beneath an arch of flowers in the gardens of Villa Arvedi. A spring day full of friends, laughter and dancing late into the night.',
+      it: 'Peonie rosa, un abito verde salvia e il sì sotto un arco di fiori nei giardini di Villa Arvedi. Una giornata di primavera piena di amici, risate e balli fino a notte.',
+    },
     vimeo: { id: '1139293247' },
     poster: jasmineDaniel,
     preview: '/videos/preview-jasmine-daniel.mp4',

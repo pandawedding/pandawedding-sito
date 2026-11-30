@@ -34,7 +34,7 @@ export const legal: Record<LegalPage, Record<Lang, LegalCopy>> = {
     it: {
       title: 'Privacy policy',
       description: 'Come PandA Wedding tratta i dati personali di chi visita il sito e ci contatta.',
-      updated: 'Ultimo aggiornamento: 3 novembre 2026',
+      updated: 'Ultimo aggiornamento: 30 novembre 2026',
       intro:
         'Questa informativa spiega quali dati personali raccogliamo quando visitate il sito o ci scrivete, perché lo facciamo e quali diritti avete, ai sensi del Regolamento europeo 2016/679 (GDPR).',
       sections: [
@@ -72,8 +72,9 @@ export const legal: Record<LegalPage, Record<Lang, LegalCopy>> = {
           title: 'Chi può vederli',
           body: [
             'I dati non vengono venduti né ceduti a terzi per scopi commerciali. Li trattiamo noi e alcuni fornitori che ci aiutano a far funzionare il sito, nominati responsabili del trattamento:',
-            '— Vercel Inc. (Stati Uniti), che ospita il sito;',
+            '— Cloudflare, Inc. (Stati Uniti), che ospita il sito e riceve i dati inviati dai moduli;',
             '— Resend (Stati Uniti), che ci consegna le email inviate dai moduli;',
+            '— Google (Gmail) e Aruba S.p.A. (Italia), che gestiscono le nostre caselle di posta elettronica;',
             '— PostHog (server nell’Unione Europea), per le statistiche di visita, solo con il vostro consenso;',
             '— Vimeo (Stati Uniti), che ospita i trailer, solo quando premete Play.',
             'Se ci scrivete su WhatsApp, il servizio è gestito da WhatsApp Ireland Limited secondo la sua informativa.',
@@ -103,7 +104,7 @@ export const legal: Record<LegalPage, Record<Lang, LegalCopy>> = {
     en: {
       title: 'Privacy policy',
       description: 'How PandA Wedding handles the personal data of people who visit the website and contact us.',
-      updated: 'Last updated: 3 November 2026',
+      updated: 'Last updated: 30 November 2026',
       intro:
         'This policy explains which personal data we collect when you visit the website or write to us, why we do it and what your rights are, under the EU General Data Protection Regulation 2016/679 (GDPR).',
       sections: [
@@ -141,8 +142,9 @@ export const legal: Record<LegalPage, Record<Lang, LegalCopy>> = {
           title: 'Who can see it',
           body: [
             'Your data is never sold or shared with third parties for marketing. It is handled by us and by a few providers who help us run the website, appointed as data processors:',
-            '— Vercel Inc. (United States), which hosts the website;',
+            '— Cloudflare, Inc. (United States), which hosts the website and receives the data sent from the forms;',
             '— Resend (United States), which delivers the emails sent from the forms;',
+            '— Google (Gmail) and Aruba S.p.A. (Italy), which run our email inboxes;',
             '— PostHog (servers in the European Union), for visit statistics, only with your consent;',
             '— Vimeo (United States), which hosts the trailers, only when you press Play.',
             'If you write to us on WhatsApp, the service is run by WhatsApp Ireland Limited under its own privacy policy.',
