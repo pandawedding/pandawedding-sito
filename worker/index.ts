@@ -1,5 +1,6 @@
 // Worker di Cloudflare davanti ai file statici: gestisce solo /api/* (vedi run_worker_first in wrangler.jsonc).
-// POST /api/contact: richiesta dal form contatti (type "inquiry") o della brochure (type "brochure"),
+// POST /api/contact: richiesta dal form contatti (type "inquiry"), della brochure (type "brochure")
+// o di un film completo dal riquadro dei Wedding Films (type "film": luogo, email e film scelto),
 // inviata ai titolari con Resend. Nessun dato personale nei log.
 
 interface Env {
@@ -60,14 +61,16 @@ async function handleContact(request: Request, env: Env): Promise<Response> {
   // Honeypot compilato = bot: risposta positiva ma nessun invio
   if (clean(data.company, 200)) return json(200, { ok: true });
 
-  const type = data.type === 'brochure' ? 'brochure' : 'inquiry';
+  const type = data.type === 'brochure' || data.type === 'film' ? data.type : 'inquiry';
   const lang = data.lang === 'it' ? 'it' : 'en';
   const f = Object.fromEntries(
     FIELDS.map(([name]) => [name, clean(data[name], name === 'message' ? 5000 : 200, name === 'message')]),
   ) as Record<FieldName, string>;
+  const film = clean(data.film, 200);
 
   if (!EMAIL_RE.test(f.email)) return json(400, { error: 'email' });
   if (type === 'inquiry' && (!f.names || !f.venue || !f.message)) return json(400, { error: 'required' });
+  if (type === 'film' && !f.venue) return json(400, { error: 'required' });
 
   if (!env.RESEND_API_KEY) {
     console.error('RESEND_API_KEY mancante: richiesta non inviata');
@@ -78,10 +81,17 @@ async function handleContact(request: Request, env: Env): Promise<Response> {
   const subject =
     type === 'brochure'
       ? `Richiesta brochure: ${f.email}`
-      : `Nuova richiesta: ${f.names} · ${f.venue}${f.date ? ` · ${f.date}` : ''}`;
+      : type === 'film'
+        ? `Richiesta film completo: ${f.venue}${film ? ` · ${film}` : ''}`
+        : `Nuova richiesta: ${f.names} · ${f.venue}${f.date ? ` · ${f.date}` : ''}`;
   const text =
     type === 'brochure'
       ? `Richiesta della brochure dal sito (pagina in ${language}).\n\nEmail: ${f.email}\n\nLa brochure va inviata di persona: rispondi a questa email.`
+      : type === 'film'
+        ? `Richiesta di un film completo dal riquadro "Watch a full film" (pagina in ${language}).\n\n` +
+          `Dove si sposano: ${f.venue}\nEmail: ${f.email}\n` +
+          (film ? `Film scelto: ${film}\n` : 'Film scelto: nessuno in particolare (uno simile al loro matrimonio)\n') +
+          `\nRispondi a questa email per mandare il link privato del film.`
       : `Nuova richiesta dal form contatti del sito (pagina in ${language}).\n\n` +
         FIELDS.filter(([name]) => name !== 'message' && f[name])
           .map(([name, label]) => `${label}: ${f[name]}`)

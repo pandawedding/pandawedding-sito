@@ -4,6 +4,7 @@ import { Picture } from 'astro:assets';
 import ScrollRow from '../ScrollRow.astro';
 import { getFilms } from '../../data/films';
 import { getLang, ui } from '../../i18n';
+import { site } from '../../data/site';
 
 const lang = getLang(Astro.currentLocale);
 const t = ui[lang];
@@ -87,7 +88,7 @@ const films = getFilms(lang);
   </ScrollRow>
 
   <!-- Richiesta del film completo: i trailer sono pubblici, i film interi si mandano in privato.
-       Non invia nulla: porta luogo ed email nel form dei contatti in fondo alla pagina. -->
+       Invia luogo, email e film scelto a /api/contact (type "film"), senza lasciare la sezione. -->
   <div id="full-film" class="reveal mx-auto mt-12 max-w-screen-lg scroll-mt-28 px-5 md:mt-24 md:px-10">
     <div class="grid gap-6 rounded-[6px] bg-bg-raised p-5 md:gap-10 md:p-7 md:grid-cols-[1fr_1.15fr] md:items-center md:gap-14 md:p-12">
       <div class="text-center md:text-left">
@@ -102,8 +103,9 @@ const films = getFilms(lang);
 
       <form
         id="full-film-form"
-        data-request={t.films.request}
-        data-request-template={t.films.requestWithFilm("{film}")}
+        data-msg-sending={t.contact.sending}
+        data-msg-sent={t.films.sent}
+        data-msg-failed={t.contact.failed(site.email)}
         class="grid gap-3 sm:grid-cols-2 md:gap-4 md:grid-cols-1 lg:grid-cols-2" novalidate>
         <input type="hidden" name="film" />
         <label class="flex flex-col gap-2">
@@ -138,6 +140,11 @@ const films = getFilms(lang);
           <WhatsAppLink position="full film" class="max-md:hidden" />
         </div>
         <p data-film-note class="text-sm text-fg-muted sm:col-span-2 md:col-span-1 lg:col-span-2" hidden></p>
+        <p data-form-status role="status" aria-live="polite" class="text-sm text-fg sm:col-span-2 md:col-span-1 lg:col-span-2 empty:hidden"></p>
+        <!-- Honeypot antispam: invisibile alle persone -->
+        <label class="absolute -left-[9999px]" aria-hidden="true">
+          Company <input name="company" type="text" tabindex="-1" autocomplete="off" />
+        </label>
       </form>
     </div>
   </div>
@@ -168,7 +175,6 @@ const films = getFilms(lang);
 
 <script>
   import { canAutoplay } from '../../scripts/autoplay';
-  import { scrollBehavior } from '../../scripts/motion';
 
   // Anteprime in autoplay muto (anche su mobile): partono quando la card entra
   // nello schermo e si fermano quando esce. Il poster resta finché il video non gira.
@@ -220,8 +226,9 @@ const films = getFilms(lang);
     });
   });
 
-  // Invio del riquadro: niente email qui, porta luogo ed email nel form dei contatti
-  requestForm.addEventListener('submit', (e) => {
+  // Invio del riquadro: manda subito la richiesta ai titolari, la conferma appare qui sotto
+  const status = requestForm.querySelector<HTMLElement>('[data-form-status]')!;
+  requestForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     const fields = [...requestForm.querySelectorAll<HTMLInputElement>('input[required]')];
     fields.forEach((el) => el.setAttribute('aria-invalid', String(!el.checkValidity())));
@@ -231,23 +238,24 @@ const films = getFilms(lang);
       return;
     }
 
-    const contact = document.getElementById('contact-form') as HTMLFormElement | null;
-    if (!contact) return;
-    contact.venue.value = requestForm.venue.value;
-    contact.email.value = requestForm.email.value;
-    const film = requestForm.film.value;
-    const request = film
-      ? requestForm.dataset.requestTemplate!.replace('{film}', film)
-      : requestForm.dataset.request!;
-    if (!contact.message.value.trim()) contact.message.value = request;
-    // Avvia il tracciamento "form iniziato" come se l'utente avesse scritto lì
-    contact.dispatchEvent(new Event('input', { bubbles: true }));
-
-    document.getElementById('contatti')!.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
-    // Il primo campo ancora vuoto è quasi sempre il nome
-    const next = [...contact.querySelectorAll<HTMLInputElement>('input[required], textarea[required]')].find(
-      (el) => !el.value.trim(),
-    );
-    setTimeout(() => (next ?? contact.message).focus({ preventScroll: true }), 600);
+    const button = requestForm.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    button.disabled = true;
+    status.textContent = requestForm.dataset.msgSending!;
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: 'film', lang: document.documentElement.lang, ...Object.fromEntries(new FormData(requestForm)) }),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      requestForm.reset();
+      filmNote.hidden = true;
+      status.textContent = requestForm.dataset.msgSent!;
+      document.dispatchEvent(new CustomEvent('film_request'));
+    } catch {
+      status.textContent = requestForm.dataset.msgFailed!;
+    } finally {
+      button.disabled = false;
+    }
   });
 </script>

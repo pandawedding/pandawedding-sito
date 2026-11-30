@@ -66,8 +66,7 @@ export const ui = {
       where: 'Where',
       wherePlaceholder: 'Villa, city or region',
       submit: 'Request a full film',
-      requestWithFilm: (film: string) => `We’d love to watch the full film of ${film}, or one from a wedding like ours.`,
-      request: 'We’d love to watch a full film from a wedding like ours.',
+      sent: 'Thank you! We’ll privately send you a full film by email, very soon.',
     },
     portfolio: {
       kicker: 'Portfolio Photo',
@@ -228,9 +227,7 @@ export const ui = {
       where: 'Dove',
       wherePlaceholder: 'Villa, città o regione',
       submit: 'Richiedi un film completo',
-      requestWithFilm: (film: string) =>
-        `Ci piacerebbe vedere il film completo di ${film}, o quello di un matrimonio simile al nostro.`,
-      request: 'Ci piacerebbe vedere il film completo di un matrimonio simile al nostro.',
+      sent: 'Grazie! Vi mandiamo in privato un film completo via email, a brevissimo.',
     },
     portfolio: {
       kicker: 'Portfolio foto',
