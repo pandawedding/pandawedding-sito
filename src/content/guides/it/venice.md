@@ -8,6 +8,7 @@ metaDescription: "Palazzi sul Canal Grande, isole silenziose e niente auto: guid
 cover: ../../../assets/photos/0049-bride-veil-wind-field-black-white.jpg
 coverAlt: Sposa con il velo che si gonfia nel vento, in bianco e nero
 order: 5
+hidden: true
 ---
 
 <!--

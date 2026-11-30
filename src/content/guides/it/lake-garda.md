@@ -7,6 +7,7 @@ excerpt: Ville sull’acqua, limonaie e borghi di pietra. Tutto quello che serve
 cover: ../../../assets/photos/0043-bride-groom-lawn-sunset.jpg
 coverAlt: Sposi che camminano mano nella mano al tramonto, con le colline sullo sfondo
 order: 1
+hidden: true
 ---
 
 <!--

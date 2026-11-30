@@ -8,6 +8,7 @@ metaDescription: "Castelli tra i vigneti, borghi di pietra e luce dorata: guida 
 cover: ../../../assets/photos/0048-aerial-view-villa-vineyards.jpg
 coverAlt: Veduta dall’alto di una villa storica tra vigneti e cipressi
 order: 3
+hidden: true
 ---
 
 <!--

@@ -8,6 +8,7 @@ metaDescription: "Ville storiche sull’acqua, giardini botanici e montagne: gui
 cover: ../../../assets/photos/0044-bride-veil-baroque-staircase.jpg
 coverAlt: Sposa che scende la scalinata in marmo di una villa storica
 order: 4
+hidden: true
 ---
 
 <!--

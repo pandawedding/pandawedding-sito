@@ -8,6 +8,7 @@ metaDescription: "Castles among vineyards, stone villages and golden light: a gu
 cover: ../../../assets/photos/0048-aerial-view-villa-vineyards.jpg
 coverAlt: Aerial view of a historic villa among vineyards and cypresses
 order: 3
+hidden: true
 ---
 
 <!--

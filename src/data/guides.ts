@@ -16,7 +16,8 @@ export interface Guide {
 }
 
 export async function getGuides(lang: Lang): Promise<Guide[]> {
-  const all = await getCollection('guides');
+  // Le guide nascoste (hidden: true) non esistono sul sito
+  const all = await getCollection('guides', (e) => !e.data.hidden);
   const split = (id: string) => id.split('/') as [Lang, string];
   const pathOf = (e: CollectionEntry<'guides'>) => `${guidesPath[split(e.id)[0]]}${e.data.urlSlug}/`;
 

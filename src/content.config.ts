@@ -38,6 +38,8 @@ const guides = defineCollection({
       cover: image(),
       coverAlt: z.string(),
       order: z.number().default(0),
+      /** true = guida non pubblicata: niente pagina, link, sitemap (l'indirizzo va all'indice delle guide) */
+      hidden: z.boolean().default(false),
     }),
 });
 

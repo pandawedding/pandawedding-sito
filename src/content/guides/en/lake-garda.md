@@ -8,6 +8,7 @@ metaDescription: "Lakefront villas, lemon houses and stone villages: a guide to 
 cover: ../../../assets/photos/0043-bride-groom-lawn-sunset.jpg
 coverAlt: Bride and groom walking hand in hand at sunset, hills in the background
 order: 1
+hidden: true
 ---
 
 <!--

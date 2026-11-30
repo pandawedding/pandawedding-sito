@@ -8,6 +8,7 @@ metaDescription: "Palaces on the Grand Canal, quiet islands, no cars: a guide to
 cover: ../../../assets/photos/0049-bride-veil-wind-field-black-white.jpg
 coverAlt: Bride with her veil billowing in the wind, in black and white
 order: 5
+hidden: true
 ---
 
 <!--

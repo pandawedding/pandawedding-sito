@@ -1,0 +1,11 @@
+# Redirect dei file statici (Cloudflare Workers con file statici)
+
+# Guide nascoste il 30/11/2026 (hidden: true in src/content/guides): l'indirizzo porta all'indice delle guide
+/guides/lake-como* /guides/ 301
+/guides/lake-garda* /guides/ 301
+/guides/tuscany* /guides/ 301
+/guides/venice* /guides/ 301
+/it/guide/lago-di-como* /it/guide/ 301
+/it/guide/lago-di-garda* /it/guide/ 301
+/it/guide/toscana* /it/guide/ 301
+/it/guide/venezia* /it/guide/ 301

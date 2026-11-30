@@ -5,14 +5,14 @@ area: Verona
 label: Verona · Guida
 excerpt: La città di Romeo e Giulietta, ma anche dell’Arena, dell’Adige e delle colline. Tutto quello che serve sapere per sposarsi a Verona, raccontato da due fotografi e videomaker che qui vivono e lavorano.
 metaDescription: "Romeo e Giulietta, l’Arena, l’Adige e le colline: guida per sposarsi a Verona, raccontata da due fotografi e videomaker che qui vivono e lavorano."
-cover: ../../../assets/photos/0056-bride-twirling-skirt-sunset-groom.jpg
-coverAlt: Sposi abbracciati al tramonto, con la pianura sullo sfondo
+cover: ../../../assets/real-weddings/donya-kueni/36-bride-groom-dip-kiss-garden-fountain.jpg
+coverAlt: Il casqué degli sposi davanti alla fontana del giardino di Villa Arvedi
 order: 0
 ---
 
 <!--
 Bozza da rivedere con il proprietario.
-- FOTO: segnaposto dal portfolio. Sostituirle con foto vere di Verona e non scrivere nelle didascalie dove sono state fatte se non è vero.
+- FOTO: foto vere di Verona (Ponte Pietra) e di Villa Arvedi (due matrimoni), scelte il 30/11/2026.
 - CERIMONIE CIVILI: informazioni dal Comune di Verona e da blog di settore (novembre 2026). Sale, tariffe e requisiti cambiano: verificare sul sito del Comune prima del lancio.
 - Relais Fra Lorenzo e Villa Arvedi: location dove abbiamo lavorato davvero (film di Daniel e Josiane, Imani e John, Jasmine e Daniel; diario di Alina e Omrane, con le sue foto vere di Villa Arvedi).
 - Villa La Favorita (diario di Giada e Luca) non è citata: secondo le fonti si trova nel mantovano, da confermare.
@@ -26,7 +26,7 @@ Verona è casa nostra. Per il mondo è la città di Romeo e Giulietta, e per chi
 
 Il centro storico è patrimonio UNESCO, ed è raccolto: Piazza delle Erbe con i suoi palazzi affrescati, Piazza dei Signori, l’Arena, Ponte Pietra sull’Adige. Dall’altra parte del fiume, la scalinata di Castel San Pietro porta al belvedere da cui si vede tutta la città, ed è uno dei posti più belli per i ritratti al tramonto.
 
-![Bacio degli sposi davanti a un portone in pietra, in bianco e nero](../../../assets/PORTFOLIO/0018-bride-groom-classical-doorway-black-white.jpg)
+![Ponte Pietra sull’Adige a Verona](../../../assets/PORTFOLIO/0029-ponte-pietra-verona-adige-river.jpg)
 
 ## Le cerimonie civili nei luoghi di Giulietta
 
@@ -36,7 +36,6 @@ Sono cerimonie raccolte, per pochi ospiti, spesso seguite da un ricevimento in u
 
 > A Verona basta girare un angolo per trovare una luce nuova: tra le pietre del centro, ogni vicolo può diventare un ritratto.
 
-![Sposa nel salone affrescato di un palazzo storico](../../../assets/PORTFOLIO/0024-bride-long-train-chapel-floor.jpg)
 
 ## La luce e le stagioni
 
@@ -53,9 +52,9 @@ Per i ritratti in centro il segreto è l’alba: piazze vuote, pietra che si acc
 ![Il cortile di Villa Arvedi visto dal drone durante una cerimonia, tra cipressi e vigneti](../../../assets/real-weddings/alina-omrane/18-drone-view-ceremony-villa-arvedi-courtyard.jpg)
 ![La sposa nella Sala dei Titani di Villa Arvedi, tra i tavoli allestiti per la cena](../../../assets/real-weddings/alina-omrane/14-bride-hall-of-titans-villa-arvedi.jpg)
 
-Per chi cerca vigneti e ville venete c’è la [Valpolicella](/it/guide/valpolicella/), a venti minuti; per l’acqua e i tramonti, il [Lago di Garda](/it/guide/lago-di-garda/), a mezz’ora.
+Per chi cerca vigneti e ville venete c’è la [Valpolicella](/it/guide/valpolicella/), a venti minuti; per l’acqua e i tramonti, il Lago di Garda, a mezz’ora.
 
-![Sposi sotto i portici di un chiostro](../../../assets/photos/0064-bride-groom-cloister-arcade.jpg)
+![Gli sposi camminano lungo il viale verso Villa Arvedi](../../../assets/real-weddings/donya-kueni/32-bride-groom-walking-avenue-villa-arvedi.jpg)
 
 ## Consigli pratici
 
@@ -67,7 +66,7 @@ Per chi cerca vigneti e ville venete c’è la [Valpolicella](/it/guide/valpolic
 
 **Dalla cerimonia alla festa.** Se vi sposate in centro e festeggiate in collina, calcolate il tragitto con calma e lasciate tempo per i ritratti lungo la strada.
 
-![Sposi abbracciati di sera in un giardino illuminato](../../../assets/photos/0080-bride-groom-garden-blue-hour.jpg)
+![Gli sposi abbracciati sulla balaustra davanti ai fuochi d’artificio](../../../assets/real-weddings/alina-omrane/39-bride-groom-embracing-fireworks.jpg)
 
 ## Come lo raccontiamo noi
 

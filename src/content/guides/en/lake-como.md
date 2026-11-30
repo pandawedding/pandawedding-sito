@@ -8,6 +8,7 @@ metaDescription: "Historic villas on the water, botanical gardens and mountains:
 cover: ../../../assets/photos/0044-bride-veil-baroque-staircase.jpg
 coverAlt: Bride walking down the marble staircase of a historic villa
 order: 4
+hidden: true
 ---
 
 <!--

@@ -5,14 +5,14 @@ area: Verona
 label: Verona · Guide
 excerpt: The city of Romeo and Juliet, but also of the Arena, the Adige river and the hills. Everything you need to know about getting married in Verona, from two wedding photographers and videographers who live and work here.
 metaDescription: "Romeo and Juliet, the Arena, the Adige and the hills: a guide to getting married in Verona, from wedding photographers and videographers who live here."
-cover: ../../../assets/photos/0056-bride-twirling-skirt-sunset-groom.jpg
-coverAlt: Bride and groom embracing at sunset, with the plain in the background
+cover: ../../../assets/real-weddings/donya-kueni/36-bride-groom-dip-kiss-garden-fountain.jpg
+coverAlt: The groom dipping the bride for a kiss by the garden fountain of Villa Arvedi
 order: 0
 ---
 
 <!--
 Draft to be reviewed by the owner (see the Italian file for the full notes).
-- PHOTOS: placeholders from the portfolio.
+- PHOTOS: real photos from Verona (Ponte Pietra) and from Villa Arvedi (two weddings), chosen 30/11/2026.
 - CIVIL CEREMONIES: rooms, fees and requirements change; check with the Comune di Verona before launch.
 -->
 
@@ -24,7 +24,7 @@ It is a city to explore on foot, where a few steps take you from a medieval squa
 
 The historic centre is a UNESCO World Heritage Site, and it is compact: Piazza delle Erbe with its frescoed palaces, Piazza dei Signori, the Arena, Ponte Pietra over the Adige. Across the river, the steps up to Castel San Pietro lead to the viewpoint over the whole city, one of the most beautiful places for sunset portraits.
 
-![Bride and groom kissing in front of a stone doorway, in black and white](../../../assets/PORTFOLIO/0018-bride-groom-classical-doorway-black-white.jpg)
+![Ponte Pietra over the Adige river in Verona](../../../assets/PORTFOLIO/0029-ponte-pietra-verona-adige-river.jpg)
 
 ## Civil ceremonies in Juliet’s places
 
@@ -34,7 +34,6 @@ These are intimate ceremonies for a small number of guests, often followed by a 
 
 > In Verona you only have to turn a corner to find new light: among the stones of the old town, every alley can become a portrait.
 
-![Bride in the frescoed hall of a historic palace](../../../assets/PORTFOLIO/0024-bride-long-train-chapel-floor.jpg)
 
 ## Light and seasons
 
@@ -51,9 +50,9 @@ For portraits in the old town, the secret is sunrise: empty squares, stone glowi
 ![Drone view of the Villa Arvedi courtyard during a ceremony, among cypresses and vineyards](../../../assets/real-weddings/alina-omrane/18-drone-view-ceremony-villa-arvedi-courtyard.jpg)
 ![The bride in the Hall of the Titans at Villa Arvedi, among the tables set for dinner](../../../assets/real-weddings/alina-omrane/14-bride-hall-of-titans-villa-arvedi.jpg)
 
-If you are looking for vineyards and Venetian villas, [Valpolicella](/guides/valpolicella/) is twenty minutes away; for water and sunsets, [Lake Garda](/guides/lake-garda/) is half an hour.
+If you are looking for vineyards and Venetian villas, [Valpolicella](/guides/valpolicella/) is twenty minutes away; for water and sunsets, Lake Garda is half an hour.
 
-![Bride and groom under the arches of a cloister](../../../assets/photos/0064-bride-groom-cloister-arcade.jpg)
+![Bride and groom walking along the avenue towards Villa Arvedi](../../../assets/real-weddings/donya-kueni/32-bride-groom-walking-avenue-villa-arvedi.jpg)
 
 ## Practical tips
 
@@ -65,7 +64,7 @@ If you are looking for vineyards and Venetian villas, [Valpolicella](/guides/val
 
 **From ceremony to party.** If you marry in the old town and celebrate in the hills, allow plenty of time for the transfer and for portraits along the way.
 
-![Bride and groom embracing in a lit garden in the evening](../../../assets/photos/0080-bride-groom-garden-blue-hour.jpg)
+![Bride and groom embracing at the balustrade in front of the fireworks](../../../assets/real-weddings/alina-omrane/39-bride-groom-embracing-fireworks.jpg)
 
 ## How we tell it
 
