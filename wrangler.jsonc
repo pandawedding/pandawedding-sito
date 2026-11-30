@@ -14,6 +14,9 @@
     "binding": "ASSETS",
     "run_worker_first": ["/api/*"]
   },
+  // Variabili impostate dal pannello di Cloudflare (es. CONTACT_TO, il destinatario del form):
+  // il deploy non le cancella, così l'indirizzo resta fuori dal repository
+  "keep_vars": true,
   // Log del Worker visibili su Cloudflare (Observability): solo errori, mai dati del form
   "observability": { "enabled": true }
 }
