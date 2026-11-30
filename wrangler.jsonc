@@ -7,6 +7,9 @@
   // Indirizzo di prova *.workers.dev e anteprime dei rami sempre attivi
   "workers_dev": true,
   "preview_urls": true,
+  // Dominio definitivo (collegato il 30/11/2026). pandawedding.it senza www e il vecchio
+  // pandabrosproductions.com sono gestiti dal Worker dei redirect (cartella redirects/)
+  "routes": [{ "pattern": "www.pandawedding.it", "custom_domain": true }],
   // Codice solo per /api/* (form contatti e brochure con Resend); il resto sono file statici
   "main": "worker/index.ts",
   "assets": {

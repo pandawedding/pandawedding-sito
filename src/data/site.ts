@@ -2,9 +2,9 @@ import { localePath, ui, type Lang } from '../i18n';
 
 export const site = {
   name: 'PandA Wedding',
-  // Versione di prova: i motori di ricerca non devono indicizzarla.
-  // Mettere true al lancio sul dominio definitivo.
-  indexable: false,
+  // Online su www.pandawedding.it dal 30/11/2026: indicizzabile.
+  // (false = noindex su tutte le pagine, solo per versioni di prova)
+  indexable: true,
   email: 'info@pandawedding.it',
   whatsapp: 'https://wa.me/393489538074',
   phone: '+393489538074',
