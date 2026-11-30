@@ -108,6 +108,19 @@ const films = getFilms(lang);
         data-msg-failed={t.contact.failed(site.email)}
         class="grid gap-3 sm:grid-cols-2 md:gap-4 md:grid-cols-1 lg:grid-cols-2" novalidate>
         <input type="hidden" name="film" />
+        <label class="flex flex-col gap-2 sm:col-span-2 md:col-span-1 lg:col-span-2">
+          <span class="max-md:sr-only text-[0.6875rem] font-semibold tracking-[0.2em] text-fg-muted uppercase">
+            {t.contact.fields.names[0]} <span class="text-accent">*</span>
+          </span>
+          <input
+            name="names"
+            type="text"
+            required
+            placeholder={t.contact.fields.names[1]}
+            autocomplete="name"
+            class="request-field"
+          />
+        </label>
         <label class="flex flex-col gap-2">
           <span class="max-md:sr-only text-[0.6875rem] font-semibold tracking-[0.2em] text-fg-muted uppercase">
             {t.films.where} <span class="text-accent">*</span>

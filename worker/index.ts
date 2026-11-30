@@ -1,6 +1,6 @@
 // Worker di Cloudflare davanti ai file statici: gestisce solo /api/* (vedi run_worker_first in wrangler.jsonc).
 // POST /api/contact: richiesta dal form contatti (type "inquiry"), della brochure (type "brochure")
-// o di un film completo dal riquadro dei Wedding Films (type "film": luogo, email e film scelto),
+// o di un film completo dal riquadro dei Wedding Films (type "film": nomi, luogo, email e film scelto),
 // inviata ai titolari con Resend. Nessun dato personale nei log.
 
 interface Env {
@@ -70,7 +70,7 @@ async function handleContact(request: Request, env: Env): Promise<Response> {
 
   if (!EMAIL_RE.test(f.email)) return json(400, { error: 'email' });
   if (type === 'inquiry' && (!f.names || !f.venue || !f.message)) return json(400, { error: 'required' });
-  if (type === 'film' && !f.venue) return json(400, { error: 'required' });
+  if (type === 'film' && (!f.names || !f.venue)) return json(400, { error: 'required' });
 
   if (!env.RESEND_API_KEY) {
     console.error('RESEND_API_KEY mancante: richiesta non inviata');
@@ -82,14 +82,14 @@ async function handleContact(request: Request, env: Env): Promise<Response> {
     type === 'brochure'
       ? `Richiesta brochure: ${f.email}`
       : type === 'film'
-        ? `Richiesta film completo: ${f.venue}${film ? ` · ${film}` : ''}`
+        ? `Richiesta film completo: ${f.names} · ${f.venue}${film ? ` · ${film}` : ''}`
         : `Nuova richiesta: ${f.names} · ${f.venue}${f.date ? ` · ${f.date}` : ''}`;
   const text =
     type === 'brochure'
       ? `Richiesta della brochure dal sito (pagina in ${language}).\n\nEmail: ${f.email}\n\nLa brochure va inviata di persona: rispondi a questa email.`
       : type === 'film'
         ? `Richiesta di un film completo dal riquadro "Watch a full film" (pagina in ${language}).\n\n` +
-          `Dove si sposano: ${f.venue}\nEmail: ${f.email}\n` +
+          `Nomi: ${f.names}\nDove si sposano: ${f.venue}\nEmail: ${f.email}\n` +
           (film ? `Film scelto: ${film}\n` : 'Film scelto: nessuno in particolare (uno simile al loro matrimonio)\n') +
           `\nRispondi a questa email per mandare il link privato del film.`
       : `Nuova richiesta dal form contatti del sito (pagina in ${language}).\n\n` +
