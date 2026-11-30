@@ -15,7 +15,9 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": ["/api/*"],
+    // Indirizzi che non esistono: la pagina 404.html del sito, con stato 404
+    "not_found_handling": "404-page"
   },
   // Variabili impostate dal pannello di Cloudflare (es. CONTACT_TO, il destinatario del form):
   // il deploy non le cancella, così l'indirizzo resta fuori dal repository

@@ -170,6 +170,13 @@ export const ui = {
       servicesLink: 'Read our wedding guides, from Verona to Venice',
       explore: { kicker: 'Discover our work', films: 'Watch the wedding films', portfolio: 'See the portfolio', diaries: 'Read the Real Weddings' },
     },
+    notFound: {
+      title: 'Page not found',
+      description: 'This page does not exist. Discover the wedding films, the portfolio and the Real Weddings of PandA Wedding.',
+      heading: ['This page', 'does not exist'],
+      text: 'The link may be old or mistyped. Our stories are all still here.',
+      home: 'Back to home',
+    },
   },
   it: {
     htmlLocale: 'it_IT',
@@ -329,6 +336,13 @@ export const ui = {
       ctaHeading: 'Raccontateci la vostra location e la vostra giornata',
       servicesLink: 'Leggete le nostre guide, da Verona a Venezia',
       explore: { kicker: 'Scoprite il nostro lavoro', films: 'Guardate i wedding film', portfolio: 'Sfogliate il portfolio', diaries: 'Leggete i Real Weddings' },
+    },
+    notFound: {
+      title: 'Pagina non trovata',
+      description: 'Questa pagina non esiste. Scoprite i wedding film, il portfolio e i Real Weddings di PandA Wedding.',
+      heading: ['Questa pagina', 'non esiste'],
+      text: 'Il link potrebbe essere vecchio o scritto male. Le nostre storie sono ancora tutte qui.',
+      home: 'Torna alla home',
     },
   },
 } satisfies Record<Lang, unknown>;

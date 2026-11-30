@@ -24,6 +24,8 @@ interface Props {
   schema?: object[];
   /** Percorsi della stessa pagina nelle due lingue (hreflang e selettore EN | IT) */
   alternates?: Partial<Record<Lang, string>>;
+  /** Pagine da non indicizzare (es. la 404): noindex e niente canonical */
+  noindex?: boolean;
 }
 
 const lang = getLang(Astro.currentLocale);
@@ -37,6 +39,7 @@ const {
   ogType = 'website',
   schema = [],
   alternates = { en: '/', it: localePath('it', '/') },
+  noindex = false,
 } = Astro.props;
 
 const pageTitle = title ? `${title} | ${site.name}` : t.homeTitle;
@@ -75,12 +78,12 @@ const itPath = lang === 'en' ? alternates.it : undefined;
     }
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {!noindex && <link rel="canonical" href={canonical} />}
     {alternates.en && <link rel="alternate" hreflang="en" href={abs(alternates.en)} />}
     {alternates.it && <link rel="alternate" hreflang="it" href={abs(alternates.it)} />}
     {alternates.en && <link rel="alternate" hreflang="x-default" href={abs(alternates.en)} />}
     {
-      site.indexable ? (
+      site.indexable && !noindex ? (
         <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
       ) : (
         <meta name="robots" content="noindex, nofollow" />

@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getLang, localePath, ui } from '../i18n';
+
+// Pagina 404 nella lingua della cartella: /404.html (inglese) e /it/404.html (italiano).
+// Cloudflare serve la 404.html più vicina all'indirizzo richiesto, con stato 404.
+const lang = getLang(Astro.currentLocale);
+const n = ui[lang].notFound;
+const e = ui[lang].guides.explore;
+---
+
+<BaseLayout title={n.title} description={n.description} alternates={{}} noindex>
+  <section class="flex min-h-svh items-center px-5 pt-28 pb-20 md:px-10">
+    <div class="mx-auto w-full max-w-3xl text-center">
+      <p class="label">404</p>
+      <h1 class="mt-6 text-display font-light tracking-title uppercase">
+        {n.heading[0]}
+        <br />
+        <span class="text-accent">{n.heading[1]}</span>
+      </h1>
+      <p class="mx-auto mt-8 max-w-xl text-lead font-light text-fg-muted">{n.text}</p>
+      <div class="mt-12 flex justify-center">
+        <a href={localePath(lang, '/')} class="btn" data-track="cta_click" data-label="404 home" data-position="404">
+          {n.home} <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+      <nav class="mt-12 border-t border-line pt-8" aria-label={e.kicker}>
+        <p class="label text-fg-muted!">{e.kicker}</p>
+        <ul class="mt-5 flex flex-col items-center gap-3 lg:flex-row lg:justify-center lg:gap-8">
+          <li>
+            <a href={localePath(lang, '/#films')} class="cta-link">
+              {e.films} <span class="chevron" aria-hidden="true">›</span>
+            </a>
+          </li>
+          <li>
+            <a href={localePath(lang, '/#portfolio')} class="cta-link">
+              {e.portfolio} <span class="chevron" aria-hidden="true">›</span>
+            </a>
+          </li>
+          <li>
+            <a href={localePath(lang, '/#real-weddings')} class="cta-link">
+              {e.diaries} <span class="chevron" aria-hidden="true">›</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </section>
+</BaseLayout>
