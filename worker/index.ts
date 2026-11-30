@@ -1,4 +1,4 @@
-// Worker di Cloudflare davanti ai file statici: gestisce solo /api/* (vedi run_worker_first in wrangler.jsonc).
+// Worker di Cloudflare davanti ai file statici: gestisce solo /api/* e /ingest/* (vedi run_worker_first in wrangler.jsonc).
 // POST /api/contact: richiesta dal form contatti (type "inquiry"), della brochure (type "brochure")
 // o di un film completo dal riquadro dei Wedding Films (type "film": nomi, luogo, email e film scelto),
 // inviata ai titolari con Resend. Nessun dato personale nei log.
@@ -111,6 +111,31 @@ async function handleContact(request: Request, env: Env): Promise<Response> {
   return json(200, { ok: true });
 }
 
+// Proxy di PostHog sul dominio del sito (/ingest): gli ad-blocker non bloccano le richieste e i dati
+// non si perdono. Lo script parte solo dopo "Accetta" nel banner, quindi senza consenso qui non arriva nulla.
+// Ai server di PostHog Cloud EU non passano i cookie del sito; l'IP del visitatore sì, per la geolocalizzazione.
+const POSTHOG_API = 'eu.i.posthog.com';
+const POSTHOG_ASSETS = 'eu-assets.i.posthog.com';
+
+async function proxyPostHog(request: Request): Promise<Response> {
+  const url = new URL(request.url);
+  const path = url.pathname.slice('/ingest'.length) || '/';
+  const host = path.startsWith('/static/') ? POSTHOG_ASSETS : POSTHOG_API;
+  const target = new URL(path + url.search, `https://${host}`);
+  const headers = new Headers(request.headers);
+  headers.delete('cookie');
+  headers.set('host', host);
+  const ip = request.headers.get('CF-Connecting-IP');
+  if (ip) headers.set('X-Forwarded-For', ip);
+  const hasBody = request.method !== 'GET' && request.method !== 'HEAD';
+  return fetch(target, {
+    method: request.method,
+    headers,
+    body: hasBody ? request.body : undefined,
+    redirect: 'manual',
+  });
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const { pathname } = new URL(request.url);
@@ -122,6 +147,7 @@ export default {
       }
     }
     if (pathname.startsWith('/api/')) return json(404, { error: 'not_found' });
+    if (pathname === '/ingest' || pathname.startsWith('/ingest/')) return proxyPostHog(request);
     return env.ASSETS.fetch(request);
   },
 };

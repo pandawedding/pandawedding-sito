@@ -16,7 +16,10 @@ declare global {
 }
 
 const KEY = import.meta.env.PUBLIC_POSTHOG_KEY as string | undefined;
-const API_HOST = 'https://eu.i.posthog.com';
+// PostHog Cloud EU passa dal proxy /ingest del Worker (worker/index.ts): gli ad-blocker non lo bloccano.
+// In sviluppo con "astro dev" il Worker non c'è: si va diretti a PostHog.
+const API_HOST = import.meta.env.DEV ? 'https://eu.i.posthog.com' : '/ingest';
+const ASSETS_HOST = import.meta.env.DEV ? 'https://eu-assets.i.posthog.com' : '/ingest';
 const STORAGE = 'consent';
 
 // Solo in sviluppo: chiave mancante = eventi persi senza accorgersene. In produzione nessun avviso.
@@ -57,11 +60,12 @@ function loadPostHog() {
   const script = document.createElement('script');
   script.async = true;
   script.crossOrigin = 'anonymous';
-  script.src = API_HOST.replace('.i.posthog.com', '-assets.i.posthog.com') + '/static/array.js';
+  script.src = ASSETS_HOST + '/static/array.js';
   document.head.appendChild(script);
 
   arr.init(KEY, {
     api_host: API_HOST,
+    ui_host: 'https://eu.posthog.com', // link alla barra di PostHog e alle impostazioni
     person_profiles: 'identified_only',
     opt_out_capturing_by_default: true,
     capture_pageview: true,
