@@ -42,7 +42,10 @@ const intro = await img(introImg, 1200);
 const closing = await img(closingImg);
 const serviceImgs = await Promise.all(c.services.map((s, i) => img(servicePhotos[i] ?? s.image)));
 
-const totalPages = 3 + c.services.length + 1;
+const faqPage = 3 + c.services.length;
+const pricePage = faqPage + 1;
+const totalPages = pricePage + 1;
+const pad = (n: number) => String(n).padStart(2, '0');
 const whatsappNumber = site.phone.replace(/^\+39(\d{3})(\d{3})(\d+)$/, '+39 $1 $2 $3');
 const domain = new URL(Astro.site!).host;
 const insta = site.sameAs.find((u) => u.includes('instagram'))!;
@@ -309,6 +312,72 @@ const instaHandle = '@' + new URL(insta).pathname.replaceAll('/', '');
         color: var(--fg-muted);
       }
 
+      /* Listino: i prezzi sono campi PDF aggiunti dopo la stampa (scripts/make-brochure-pdf.mjs)
+         sopra i riquadri .slot, che qui restano vuoti */
+      .prices {
+        padding: 20mm 18mm 0;
+      }
+      .prices .title {
+        margin-top: 4mm;
+      }
+      .offer-for {
+        margin-top: 6mm;
+        display: flex;
+        align-items: flex-end;
+        gap: 4mm;
+        font-size: 8pt;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        color: var(--fg-muted);
+      }
+      .offer-for .slot {
+        flex: 1;
+        height: 8mm;
+      }
+      /* Riquadri chiari: Edge e Chrome evidenziano i campi compilabili in azzurro, il testo scuro resta leggibile */
+      .slot {
+        display: block;
+        background: var(--fg);
+        border-radius: 4px;
+      }
+      .price-group {
+        margin-top: 8mm;
+      }
+      .price-group .label {
+        padding-bottom: 2.5mm;
+        border-bottom: 1px solid var(--line);
+      }
+      .price-row {
+        display: grid;
+        grid-template-columns: 1fr 44mm;
+        gap: 8mm;
+        align-items: center;
+        padding: 3mm 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .price-row h3 {
+        font-size: 10.5pt;
+        font-weight: 400;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .price-row p {
+        margin-top: 0.8mm;
+        font-size: 8.5pt;
+        line-height: 1.45;
+        color: var(--fg-muted);
+      }
+      .price-row .slot {
+        height: 9mm;
+      }
+      .price-notes {
+        margin-top: 7mm;
+      }
+      .price-notes .slot {
+        margin-top: 2.5mm;
+        height: 22mm;
+      }
+
       /* Chiusura e contatti */
       .closing img {
         position: absolute;
@@ -461,7 +530,37 @@ const instaHandle = '@' + new URL(insta).pathname.replaceAll('/', '');
         }
       </dl>
       <div class="folio">
-        <span>{site.name}</span><span>{String(totalPages - 1).padStart(2, '0')} / {String(totalPages).padStart(2, '0')}</span>
+        <span>{site.name}</span><span>{pad(faqPage)} / {pad(totalPages)}</span>
+      </div>
+    </section>
+
+    <!-- Listino prezzi (campi compilabili) -->
+    <section class="page prices">
+      <p class="label">{p.prices.kicker}</p>
+      <h2 class="title">{p.prices.title[0]} <span class="accent">{p.prices.title[1]}</span></h2>
+      <div class="offer-for"><span>{p.prices.offerFor}</span><span class="slot" data-field="client" data-size="12"></span></div>
+      {
+        p.prices.groups.map((g) => (
+          <div class="price-group">
+            <p class="label">{g.title}</p>
+            {g.items.map((item) => (
+              <div class="price-row">
+                <div>
+                  <h3>{item.name}</h3>
+                  <p>{item.text}</p>
+                </div>
+                <span class="slot" data-field={`price-${item.id}`} data-size="13" data-align="right"></span>
+              </div>
+            ))}
+          </div>
+        ))
+      }
+      <div class="price-notes">
+        <p class="label">{p.prices.notes}</p>
+        <span class="slot" data-field="notes" data-size="9" data-multiline></span>
+      </div>
+      <div class="folio">
+        <span>{site.name}</span><span>{pad(pricePage)} / {pad(totalPages)}</span>
       </div>
     </section>
 
@@ -487,5 +586,28 @@ const instaHandle = '@' + new URL(insta).pathname.replaceAll('/', '');
         </p>
       </div>
     </section>
+    <!-- Posizioni dei campi per lo script che crea il PDF compilabile (letto con --dump-dom) -->
+    <script is:inline>
+      document.fonts.ready.then(() => {
+        const fields = [...document.querySelectorAll('[data-field]')].map((el) => {
+          const r = el.getBoundingClientRect();
+          return {
+            name: el.dataset.field,
+            size: Number(el.dataset.size),
+            align: el.dataset.align ?? 'left',
+            multiline: el.hasAttribute('data-multiline'),
+            x: r.left + scrollX,
+            y: r.top + scrollY,
+            w: r.width,
+            h: r.height,
+          };
+        });
+        const out = document.createElement('script');
+        out.type = 'application/json';
+        out.id = 'pdf-fields';
+        out.textContent = JSON.stringify({ pageHeight: document.querySelector('.page').getBoundingClientRect().height, fields });
+        document.body.append(out);
+      });
+    </script>
   </body>
 </html>

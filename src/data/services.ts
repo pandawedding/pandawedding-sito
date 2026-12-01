@@ -307,8 +307,16 @@ export const services: Record<Lang, ServicesCopy> = {
   },
 };
 
-// Brochure PDF di Servizi e FAQ (pagina di stampa src/pages/brochure-pdf/[lang].astro,
-// generata in locale con `npm run brochure:pdf`, mai pubblicata sul sito). Nessun prezzo.
+// Brochure PDF (pagina di stampa src/pages/brochure-pdf/[lang].astro, generata in locale con
+// `npm run brochure:pdf`, mai pubblicata sul sito). Qui solo i testi: i prezzi NON stanno nel repository.
+// Nel PDF sono campi compilabili, da riempire per ogni cliente; valori di partenza facoltativi
+// in brochure/listino.json (cartella esclusa da git), per id: { "photography": "€ …", … }.
+interface PriceItem {
+  id: string;
+  name: string;
+  text: string;
+}
+
 interface ServicesPdfCopy {
   fileName: string;
   docTitle: string;
@@ -316,6 +324,13 @@ interface ServicesPdfCopy {
   skipFaq: number[];
   contactsTitle: string;
   website: string;
+  prices: {
+    kicker: string;
+    title: [string, string];
+    offerFor: string;
+    groups: { title: string; items: PriceItem[] }[];
+    notes: string;
+  };
 }
 
 export const servicesPdf: Record<Lang, ServicesPdfCopy> = {
@@ -325,6 +340,64 @@ export const servicesPdf: Record<Lang, ServicesPdfCopy> = {
     skipFaq: [6],
     contactsTitle: 'Contacts',
     website: 'Website',
+    prices: {
+      kicker: 'Price list',
+      title: ['Your offer,', 'made to measure'],
+      offerFor: 'Offer for',
+      groups: [
+        {
+          title: 'Services',
+          items: [
+            {
+              id: 'photography',
+              name: 'Wedding Photography',
+              text: 'Every glance, every detail, every emotion: your whole day told in images to look back on forever.',
+            },
+            {
+              id: 'film',
+              name: 'Wedding Film',
+              text: 'A film that brings you back to that day, every time you press play.',
+            },
+          ],
+        },
+        {
+          title: 'Extras',
+          items: [
+            {
+              id: 'prewedding',
+              name: 'Prewedding',
+              text: 'A shoot before the big day, to get to know each other and feel at ease in front of the camera.',
+            },
+            {
+              id: 'additional-operator',
+              name: 'Additional operator',
+              text: 'A second photographer or videographer, so no point of view is missed.',
+            },
+            {
+              id: 'trailer',
+              name: 'Trailer video',
+              text: 'A short cinematic trailer, perfect to share with family and friends.',
+            },
+            {
+              id: 'fast-delivery',
+              name: 'Fast delivery',
+              text: 'A first selection of photos and video in a short time, to relive the day while the emotion is still fresh.',
+            },
+            {
+              id: 'photobooth',
+              name: 'Photobooth',
+              text: 'Party props and pure fun: your guests take home a memory, you get their best smiles.',
+            },
+            {
+              id: 'content-creator',
+              name: 'Wedding content creator',
+              text: 'A dedicated operator shooting vertical photos and videos on a smartphone: reels and stories delivered within 24/48 hours.',
+            },
+          ],
+        },
+      ],
+      notes: 'Notes',
+    },
   },
   it: {
     fileName: 'PandA-Wedding-servizi-faq.pdf',
@@ -332,5 +405,63 @@ export const servicesPdf: Record<Lang, ServicesPdfCopy> = {
     skipFaq: [6],
     contactsTitle: 'Contatti',
     website: 'Sito web',
+    prices: {
+      kicker: 'Listino prezzi',
+      title: ['La vostra offerta,', 'su misura'],
+      offerFor: 'Offerta per',
+      groups: [
+        {
+          title: 'Servizi',
+          items: [
+            {
+              id: 'photography',
+              name: 'Wedding Photography',
+              text: 'Ogni sguardo, ogni dettaglio, ogni emozione: tutta la vostra giornata raccontata in immagini da riguardare per sempre.',
+            },
+            {
+              id: 'film',
+              name: 'Wedding Film',
+              text: 'Un film che vi riporta a quel giorno, ogni volta che premete play.',
+            },
+          ],
+        },
+        {
+          title: 'Extra',
+          items: [
+            {
+              id: 'prewedding',
+              name: 'Prewedding',
+              text: 'Uno shooting prima del grande giorno, per conoscerci e sentirvi a vostro agio davanti all’obiettivo.',
+            },
+            {
+              id: 'additional-operator',
+              name: 'Operatore aggiuntivo',
+              text: 'Un secondo fotografo o videomaker, per non perdere nessun punto di vista.',
+            },
+            {
+              id: 'trailer',
+              name: 'Trailer video',
+              text: 'Un breve trailer cinematografico, perfetto da condividere con amici e parenti.',
+            },
+            {
+              id: 'fast-delivery',
+              name: 'Fast delivery',
+              text: 'Una prima selezione di foto e video in tempi rapidi, per rivivere la giornata quando l’emozione è ancora viva.',
+            },
+            {
+              id: 'photobooth',
+              name: 'Photobooth',
+              text: 'Gadget party e tanto divertimento: gli ospiti portano a casa un ricordo, voi i loro sorrisi più belli.',
+            },
+            {
+              id: 'content-creator',
+              name: 'Wedding content creator',
+              text: 'Un operatore dedicato che gira foto e video verticali con lo smartphone: reel e storie consegnati in 24/48 ore.',
+            },
+          ],
+        },
+      ],
+      notes: 'Note',
+    },
   },
 };
