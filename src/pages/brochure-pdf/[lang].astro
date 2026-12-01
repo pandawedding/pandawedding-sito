@@ -397,9 +397,19 @@ const instaHandle = '@' + new URL(insta).pathname.replaceAll('/', '');
       .price-notes {
         margin-top: 7mm;
       }
+      /* Dicitura fiscale: piccola, sopra il numero di pagina */
+      .price-legal {
+        position: absolute;
+        left: 18mm;
+        right: 18mm;
+        bottom: 18mm;
+        font-size: 6.5pt;
+        line-height: 1.5;
+        color: var(--fg-muted);
+      }
       .price-notes .slot {
         margin-top: 2.5mm;
-        height: 22mm;
+        height: 13mm;
       }
 
       /* Chiusura e contatti */
@@ -585,6 +595,7 @@ const instaHandle = '@' + new URL(insta).pathname.replaceAll('/', '');
         <p class="label">{p.prices.notes}</p>
         <span class="slot" data-field="notes" data-size="9" data-multiline></span>
       </div>
+      <p class="price-legal">{p.prices.legal[0]}<br />{p.prices.legal[1]}</p>
       <div class="folio">
         <span>{site.name}</span><span>{pad(pricePage)} / {pad(totalPages)}</span>
       </div>

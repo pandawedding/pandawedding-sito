@@ -330,6 +330,8 @@ interface ServicesPdfCopy {
     offerFor: string;
     groups: { title: string; items: PriceItem[] }[];
     notes: string;
+    /** Dicitura fiscale in piccolo in fondo al listino (regime forfettario) */
+    legal: [string, string];
   };
 }
 
@@ -397,6 +399,10 @@ export const servicesPdf: Record<Lang, ServicesPdfCopy> = {
         },
       ],
       notes: 'Notes',
+      legal: [
+        'Transaction carried out under art. 1, paragraphs 54 to 89, of Italian Law 190/2014, as amended by Law 208/2015 – flat-rate tax regime (regime forfettario).',
+        'All prices shown already include taxes.',
+      ],
     },
   },
   it: {
@@ -462,6 +468,10 @@ export const servicesPdf: Record<Lang, ServicesPdfCopy> = {
         },
       ],
       notes: 'Note',
+      legal: [
+        'Operazione effettuata ai sensi dell’art. 1, commi da n. 54 a 89 della Legge 190/2014, così come modificata dalla legge 208/2015 – REGIME FORFETTARIO.',
+        'I prezzi esposti sono già comprensivi di tasse.',
+      ],
     },
   },
 };
