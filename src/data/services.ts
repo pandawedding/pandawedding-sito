@@ -376,7 +376,7 @@ export const servicesPdf: Record<Lang, ServicesPdfCopy> = {
             {
               id: 'trailer',
               name: 'Trailer video',
-              text: 'A short cinematic trailer, perfect to share with family and friends.',
+              text: 'A short trailer made for social media: ready to post and share with family and friends.',
             },
             {
               id: 'fast-delivery',
@@ -441,7 +441,7 @@ export const servicesPdf: Record<Lang, ServicesPdfCopy> = {
             {
               id: 'trailer',
               name: 'Trailer video',
-              text: 'Un breve trailer cinematografico, perfetto da condividere con amici e parenti.',
+              text: 'Un breve trailer pensato per i social media: pronto da pubblicare e da condividere con amici e parenti.',
             },
             {
               id: 'fast-delivery',
