@@ -10,7 +10,8 @@ import { execFileSync, spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { extname, join, resolve } from 'node:path';
-import { PDFDocument, StandardFonts, TextAlignment, rgb } from 'pdf-lib';
+import { PDFDocument, TextAlignment, rgb } from 'pdf-lib';
+import fontkit from '@pdf-lib/fontkit';
 
 const root = resolve(import.meta.dirname, '..');
 const outDir = join(root, '.brochure-build');
@@ -82,8 +83,10 @@ function run(args) {
 // Campi compilabili trasparenti sopra i riquadri .slot del listino
 async function addFields(file, layout, lang) {
   const doc = await PDFDocument.load(readFileSync(file));
-  // Helvetica (standard PDF): Josefin esiste solo variabile e nei campi i lettori la mostrano sottile e la misurano male
-  const font = await doc.embedFont(StandardFonts.Helvetica);
+  // Josefin Sans come nella brochure, ma a peso fisso (400, da @fontsource): la versione variabile
+  // nei campi veniva mostrata sottilissima e misurata male. Intera (subset: false) perché si possa scrivere qualsiasi lettera
+  doc.registerFontkit(fontkit);
+  const font = await doc.embedFont(readFileSync(join(root, 'node_modules/@fontsource/josefin-sans/files/josefin-sans-latin-400-normal.woff2')), { subset: false });
   const form = doc.getForm();
   const pt = 0.75; // 1 px CSS = 0,75 pt PDF
   for (const f of layout.fields) {
