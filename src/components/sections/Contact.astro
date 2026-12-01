@@ -11,9 +11,9 @@ const f = t.contact.fields;
 const fields = [
   { name: 'names', label: f.names[0], placeholder: f.names[1], type: 'text', required: true, autocomplete: 'name' },
   { name: 'email', label: f.email[0], placeholder: f.email[1], type: 'email', required: true, autocomplete: 'email' },
-  { name: 'date', label: f.date[0], placeholder: f.date[1], type: 'text', required: false, autocomplete: 'off' },
+  { name: 'date', label: f.date[0], placeholder: f.date[1], type: 'text', required: true, autocomplete: 'off' },
   { name: 'venue', label: f.venue[0], placeholder: f.venue[1], type: 'text', required: true, autocomplete: 'off' },
-  { name: 'phone', label: f.phone[0], placeholder: f.phone[1], type: 'tel', required: false, autocomplete: 'tel' },
+  { name: 'phone', label: f.phone[0], placeholder: f.phone[1], type: 'tel', required: true, autocomplete: 'tel' },
   { name: 'planner', label: f.planner[0], placeholder: f.planner[1], type: 'text', required: false, autocomplete: 'off' },
 ];
 ---
@@ -88,16 +88,13 @@ const fields = [
         }
         <label class="flex flex-col gap-2 sm:col-span-2 md:col-span-1 xl:col-span-2">
           <span class="text-[0.6875rem] font-semibold tracking-[0.2em] text-fg-muted uppercase">
-            {f.message[0]} <span class="text-accent">*</span>
+            {f.message[0]}
           </span>
           <textarea
             name="message"
-            required
             rows="5"
             placeholder={f.message[1]}
-            aria-describedby="err-message"
             class="field resize-y"></textarea>
-          <p id="err-message" class="field-error" hidden></p>
         </label>
 
         <!-- Honeypot antispam: invisibile alle persone -->

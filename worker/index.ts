@@ -69,7 +69,8 @@ async function handleContact(request: Request, env: Env): Promise<Response> {
   const film = clean(data.film, 200);
 
   if (!EMAIL_RE.test(f.email)) return json(400, { error: 'email' });
-  if (type === 'inquiry' && (!f.names || !f.venue || !f.message)) return json(400, { error: 'required' });
+  // Form contatti: obbligatori nomi, email, location, data e telefono; planner e messaggio facoltativi
+  if (type === 'inquiry' && (!f.names || !f.venue || !f.date || !f.phone)) return json(400, { error: 'required' });
   if (type === 'film' && (!f.names || !f.venue)) return json(400, { error: 'required' });
 
   if (!env.RESEND_API_KEY) {
@@ -96,7 +97,8 @@ async function handleContact(request: Request, env: Env): Promise<Response> {
         FIELDS.filter(([name]) => name !== 'message' && f[name])
           .map(([name, label]) => `${label}: ${f[name]}`)
           .join('\n') +
-        `\n\nMessaggio:\n${f.message}\n\nRispondi a questa email per scrivere direttamente alla coppia.`;
+        (f.message ? `\n\nMessaggio:\n${f.message}` : '\n\nNessun messaggio.') +
+        `\n\nRispondi a questa email per scrivere direttamente alla coppia.`;
 
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
