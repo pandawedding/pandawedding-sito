@@ -264,6 +264,14 @@ const instaHandle = '@' + new URL(insta).pathname.replaceAll('/', '');
         grid-template-columns: 1fr 1fr;
         gap: 4mm;
       }
+      /* Coppie sfalsate: la prima più alta, la seconda più bassa, per dare movimento */
+      .service-photo.pair img:first-child {
+        height: calc(100% - 10mm);
+      }
+      .service-photo.pair img:last-child {
+        height: calc(100% - 10mm);
+        margin-top: 10mm;
+      }
       .service .label {
         margin-top: 9mm;
       }
