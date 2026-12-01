@@ -381,7 +381,7 @@ export const servicesPdf: Record<Lang, ServicesPdfCopy> = {
             {
               id: 'fast-delivery',
               name: 'Fast delivery',
-              text: 'A first selection of photos and video in a short time, to relive the day while the emotion is still fresh.',
+              text: 'Faster than the standard 6 months: photos in 1 month and the film in 2, to relive the day while the emotion is still fresh.',
             },
             {
               id: 'photobooth',
@@ -446,7 +446,7 @@ export const servicesPdf: Record<Lang, ServicesPdfCopy> = {
             {
               id: 'fast-delivery',
               name: 'Fast delivery',
-              text: 'Una prima selezione di foto e video in tempi rapidi, per rivivere la giornata quando l’emozione è ancora viva.',
+              text: 'Tempi ridotti rispetto ai 6 mesi standard: le foto in 1 mese e il video in 2, per rivivere la giornata quando l’emozione è ancora viva.',
             },
             {
               id: 'photobooth',
