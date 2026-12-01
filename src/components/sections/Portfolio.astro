@@ -76,12 +76,14 @@ const slots = batches.map((batch) => {
           {batch.map((photo, i) => (
             <button
               type="button"
-              class:list={['group block w-full', slots[b][i], b === 0 && i >= MOBILE_FIRST && 'mobile-extra max-md:hidden']}
+              class:list={['block w-full cursor-zoom-in', slots[b][i], b === 0 && i >= MOBILE_FIRST && 'mobile-extra max-md:hidden']}
               data-lightbox={photo.index}
               data-full={photo.full}
               data-alt={photo.alt}
               aria-label={`${t.portfolio.enlarge}: ${photo.alt}`}
             >
+              <!-- Niente zoom al passaggio del mouse: su Safari (Mac) l'ingrandimento dentro il riquadro arrotondato
+                   faceva comparire per un attimo un'altra foto del portfolio (segnalato l'01/12/2026) -->
               <span class="photo block shadow-[0_0_0_1px_var(--line)]">
                 <Picture
                   src={photo.src}
@@ -92,7 +94,7 @@ const slots = batches.map((batch) => {
                   sizes={photo.landscape ? '(min-width: 1200px) 960px, 100vw' : '(min-width: 1024px) 600px, (min-width: 768px) 55vw, 90vw'}
                   loading="lazy"
                   decoding="async"
-                  class="block h-auto w-full transition-transform duration-700 ease-out-soft group-hover:scale-[1.03]"
+                  class="block h-auto w-full"
                 />
               </span>
             </button>
