@@ -9,19 +9,29 @@ import { site } from '../../data/site';
 import { ui, langs, type Lang } from '../../i18n';
 // Tutte le foto vengono dal Portfolio (src/assets/PORTFOLIO). Le pagine dei servizi hanno il riquadro
 // orizzontale, quindi lì vanno foto orizzontali.
-import coverImg from '../../assets/PORTFOLIO/0042-bride-groom-fireworks-embrace.jpg';
+// Copertina: la stessa foto del Portfolio 0006, nella versione a risoluzione più alta (quella della pagina Servizi)
+import coverImg from '../../assets/services/bride-groom-kiss-under-veil-black-white.jpg';
 import introImg from '../../assets/PORTFOLIO/0033-bride-groom-avenue-villa-arvedi.jpg';
 import closingImg from '../../assets/PORTFOLIO/0025-italian-garden-hedges-from-above.jpg';
-import photographyImg from '../../assets/PORTFOLIO/0020-bride-groom-bamboo-forest.jpg';
-import filmImg from '../../assets/PORTFOLIO/0007-bride-groom-embrace-red-fireworks-terrace.jpg';
-import photoFilmImg from '../../assets/PORTFOLIO/0045-bride-dancing-guests-motion-blur.jpg';
+import photo1a from '../../assets/PORTFOLIO/0016-bride-long-veil-meadow-trees.jpg';
+import photo1b from '../../assets/PORTFOLIO/0030-bride-lace-veil-portrait-black-white.jpg';
+import film2a from '../../assets/PORTFOLIO/0042-bride-groom-fireworks-embrace.jpg';
+import film2b from '../../assets/PORTFOLIO/0066-bride-groom-dancing-party-lights-black-white.jpg';
+import both3a from '../../assets/PORTFOLIO/0053-bride-twirling-dress-gravel-path.jpg';
+import both3b from '../../assets/PORTFOLIO/0059-bride-groom-smiling-gravel-path.jpg';
 import extrasImg from '../../assets/PORTFOLIO/0035-bride-bridesmaids-cushion-fight-frescoed-hall.jpg';
-import planningImg from '../../assets/PORTFOLIO/0003-aerial-view-villa-courtyard-sunset.jpg';
+import plan5a from '../../assets/PORTFOLIO/0048-aerial-view-wedding-ceremony-villa-arvedi.jpg';
+import plan5b from '../../assets/PORTFOLIO/0050-ceremony-flowers-candles-staircase.jpg';
 
-// Nello stesso ordine dei servizi in src/data/services.ts
-const servicePhotos = [photographyImg, filmImg, photoFilmImg, extrasImg, planningImg];
-// Inquadratura delle foto verticali nel riquadro orizzontale (vuoto = centro)
-const servicePositions = ['', '', '', '', ''];
+// Nello stesso ordine dei servizi in src/data/services.ts: una foto orizzontale
+// oppure due verticali affiancate (il riquadro diviso in due ha quasi le proporzioni 2:3)
+const servicePhotos: ImageMetadata[][] = [
+  [photo1a, photo1b],
+  [film2a, film2b],
+  [both3a, both3b],
+  [extrasImg],
+  [plan5a, plan5b],
+];
 
 export function getStaticPaths() {
   if (!import.meta.env.DEV && !process.env.BROCHURE_PDF) return [];
@@ -40,7 +50,9 @@ const img = async (src: ImageMetadata, width = 1600) =>
 const cover = await img(coverImg);
 const intro = await img(introImg, 1200);
 const closing = await img(closingImg);
-const serviceImgs = await Promise.all(c.services.map((s, i) => img(servicePhotos[i] ?? s.image)));
+const serviceImgs = await Promise.all(
+  c.services.map((s, i) => Promise.all((servicePhotos[i] ?? [s.image]).map((src) => img(src, servicePhotos[i]?.length > 1 ? 1000 : 1600)))),
+);
 
 const faqPage = 3 + c.services.length;
 const pricePage = faqPage + 1;
@@ -166,7 +178,7 @@ const instaHandle = '@' + new URL(insta).pathname.replaceAll('/', '');
         content: '';
         position: absolute;
         inset: 0;
-        background: linear-gradient(to bottom, rgb(11 11 12 / 0.55) 0%, rgb(11 11 12 / 0) 28%, rgb(11 11 12 / 0) 45%, rgb(11 11 12 / 0.92) 82%, var(--bg) 100%);
+        background: linear-gradient(to bottom, rgb(11 11 12 / 0) 0%, rgb(11 11 12 / 0) 45%, rgb(11 11 12 / 0.92) 82%, var(--bg) 100%);
       }
       .cover-top,
       .cover-bottom {
@@ -179,8 +191,10 @@ const instaHandle = '@' + new URL(insta).pathname.replaceAll('/', '');
         top: 16mm;
         text-align: center;
       }
+      /* Il cielo della foto è chiaro: logo scuro come sulle sezioni bianche del sito (P e A restano rosse) */
       .cover-top .script {
         font-size: 34pt;
+        color: #171513;
       }
       .cover-bottom {
         bottom: 22mm;
@@ -245,6 +259,11 @@ const instaHandle = '@' + new URL(insta).pathname.replaceAll('/', '');
       }
       .service-photo {
         height: 128mm;
+      }
+      .service-photo.pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4mm;
       }
       .service .label {
         margin-top: 9mm;
@@ -460,7 +479,7 @@ const instaHandle = '@' + new URL(insta).pathname.replaceAll('/', '');
           {t.hero.title[0]} {t.hero.title[1]} <span class="accent">{t.hero.title[2]}</span><br />
           {t.hero.title[3]} <span class="accent">{t.hero.title[4]}</span>
         </h1>
-        <p class="docname">{c.kicker} · {c.faqTitle}</p>
+        <p class="docname">{c.kicker} · {c.faqTitle} · {p.prices.kicker}</p>
       </div>
     </section>
 
@@ -490,8 +509,10 @@ const instaHandle = '@' + new URL(insta).pathname.replaceAll('/', '');
     {
       c.services.map((s, i) => (
         <section class="page service">
-          <div class="service-photo">
-            <img class="photo" src={serviceImgs[i]} alt="" style={servicePositions[i] && `object-position: ${servicePositions[i]}`} />
+          <div class:list={["service-photo", serviceImgs[i].length > 1 && "pair"]}>
+            {serviceImgs[i].map((src) => (
+              <img class="photo" src={src} alt="" />
+            ))}
           </div>
           <p class="label">{s.kicker}</p>
           <h2 class="title">
