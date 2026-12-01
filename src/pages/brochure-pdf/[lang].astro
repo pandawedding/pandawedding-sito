@@ -360,11 +360,9 @@ const instaHandle = '@' + new URL(insta).pathname.replaceAll('/', '');
         flex: 1;
         height: 8mm;
       }
-      /* Riquadri chiari: Edge e Chrome evidenziano i campi compilabili in azzurro, il testo scuro resta leggibile */
+      /* Riquadri invisibili: il campo PDF è trasparente, prezzi in rosso, cliente e note in bianco */
       .slot {
         display: block;
-        background: var(--fg);
-        border-radius: 4px;
       }
       .price-group {
         margin-top: 8mm;

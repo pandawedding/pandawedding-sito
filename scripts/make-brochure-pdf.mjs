@@ -11,7 +11,6 @@ import { createServer } from 'node:http';
 import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { extname, join, resolve } from 'node:path';
 import { PDFDocument, StandardFonts, TextAlignment, rgb } from 'pdf-lib';
-import fontkit from '@pdf-lib/fontkit';
 
 const root = resolve(import.meta.dirname, '..');
 const outDir = join(root, '.brochure-build');
@@ -80,23 +79,18 @@ function run(args) {
   });
 }
 
-// Campi compilabili sopra i riquadri chiari .slot del listino: testo scuro (#171513), senza bordo né sfondo
+// Campi compilabili trasparenti sopra i riquadri .slot del listino
 async function addFields(file, layout, lang) {
   const doc = await PDFDocument.load(readFileSync(file));
-  doc.registerFontkit(fontkit);
-  let font;
-  try {
-    font = await doc.embedFont(readFileSync(join(root, 'public/fonts/josefin-sans-var.woff2')), { subset: false });
-  } catch {
-    font = await doc.embedFont(StandardFonts.Helvetica);
-  }
+  // Helvetica (standard PDF): Josefin esiste solo variabile e nei campi i lettori la mostrano sottile e la misurano male
+  const font = await doc.embedFont(StandardFonts.Helvetica);
   const form = doc.getForm();
   const pt = 0.75; // 1 px CSS = 0,75 pt PDF
   for (const f of layout.fields) {
     const pageIndex = Math.floor(f.y / layout.pageHeight);
     const page = doc.getPage(pageIndex);
     const top = f.y - pageIndex * layout.pageHeight;
-    const inset = 8;
+    const inset = 12;
     const field = form.createTextField(`${lang}.${f.name}`);
     if (f.multiline) field.enableMultiline();
     field.setAlignment(f.align === 'right' ? TextAlignment.Right : TextAlignment.Left);
@@ -108,7 +102,11 @@ async function addFields(file, layout, lang) {
       width: (f.w - inset * 2) * pt,
       height: (f.h - (f.multiline ? inset : 0)) * pt,
       font,
-      textColor: rgb(0.09, 0.08, 0.07),
+      // prezzi in rosso (#FF4040), cliente e note in bianco (#F5F5F7)
+      textColor: f.name.startsWith('price-') ? rgb(1, 0.251, 0.251) : rgb(0.961, 0.961, 0.969),
+      // trasparente: senza questi due valori pdf-lib mette fondo bianco e bordo nero
+      backgroundColor: undefined,
+      borderColor: undefined,
       borderWidth: 0,
     });
     field.setFontSize(f.size);
