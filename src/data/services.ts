@@ -56,7 +56,7 @@ export const services: Record<Lang, ServicesCopy> = {
         alt: 'Bride and groom kissing under the veil in the wind, with a white bouquet, in black and white',
         kicker: '01 · Wedding Photography',
         title: ['Photography captures', 'the moment…'],
-        lead: 'Documentary spontaneity and editorial aesthetics: we believe in elegance without artifice and spontaneity with intention.',
+        lead: 'The free eye of documentary photography and the care of an editorial shoot: we believe in elegance without artifice and spontaneity with intention.',
         text: 'Your wedding deserves a careful study of timings and places, and attentive listening to your needs and wishes. Every event is one of a kind, and its uniqueness lies in the nuances.',
         pointsTitle: 'Service features:',
         points: [
@@ -188,7 +188,7 @@ export const services: Record<Lang, ServicesCopy> = {
         alt: 'Gli sposi si baciano sotto il velo mosso dal vento, con un bouquet bianco, in bianco e nero',
         kicker: '01 · Wedding Photography',
         title: ['La fotografia cattura', 'il momento…'],
-        lead: 'La spontaneità del reportage e l’estetica editoriale: crediamo in un’eleganza senza artifici e in una spontaneità con intenzione.',
+        lead: 'Lo sguardo libero del reportage e la cura di un servizio editoriale: crediamo in un’eleganza senza artifici e in una spontaneità con intenzione.',
         text: 'Il vostro matrimonio merita uno studio accurato di tempi e luoghi, un ascolto attento delle vostre esigenze e dei vostri desideri. Ogni evento è unico e irripetibile, e nelle sfumature sta la sua unicità.',
         pointsTitle: 'Caratteristiche del servizio:',
         points: [
