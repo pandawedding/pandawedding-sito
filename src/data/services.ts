@@ -381,6 +381,11 @@ export const servicesPdf: Record<Lang, ServicesPdfCopy> = {
               text: 'A short trailer made for social media: ready to post and share with family and friends.',
             },
             {
+              id: 'album',
+              name: 'Album',
+              text: 'Traditional album or photobook, with plenty of custom options for your most important memory.',
+            },
+            {
               id: 'fast-delivery',
               name: 'Fast delivery',
               text: 'Faster than the standard 6 months: photos in 1 month and the film in 2, to relive the day while the emotion is still fresh.',
@@ -448,6 +453,11 @@ export const servicesPdf: Record<Lang, ServicesPdfCopy> = {
               id: 'trailer',
               name: 'Trailer video',
               text: 'Un breve trailer pensato per i social media: pronto da pubblicare e da condividere con amici e parenti.',
+            },
+            {
+              id: 'album',
+              name: 'Album',
+              text: 'Album tradizionale o fotolibro, tante opzioni personalizzate per il vostro ricordo più importante.',
             },
             {
               id: 'fast-delivery',
