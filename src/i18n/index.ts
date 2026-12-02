@@ -98,7 +98,7 @@ export const ui = {
       title: ['The right team makes the', 'difference'],
       claim: ['Photography captures the moment', 'Cinema brings you back to it'],
       research: 'Research & Approach',
-      p1: 'Our work lives at the intersection of documentary spontaneity, editorial aesthetics, and cinematic emotion.',
+      p1: 'We tell the story of your day with the free eye of documentary photography, the elegance of an editorial shoot, and the emotion of a film.',
       p2: 'We believe in elegance without artifice, and spontaneity with intention.',
       p3: 'We personally guide every wedding, working seamlessly together or alongside our trusted team—all united by a single vision: to observe, interpret, and craft an authentic story of your day.',
       photoAlts: {
@@ -267,7 +267,7 @@ export const ui = {
       title: ['Il team giusto fa la', 'differenza'],
       claim: ['La fotografia cattura il momento', 'Il cinema vi riporta lì'],
       research: 'Ricerca e approccio',
-      p1: 'Il nostro lavoro nasce dove si incontrano la spontaneità del reportage, l’estetica editoriale e l’emozione del cinema.',
+      p1: 'Raccontiamo il vostro giorno con lo sguardo libero del reportage, l’eleganza di un servizio editoriale e l’emozione di un film.',
       p2: 'Crediamo in un’eleganza senza artifici e in una spontaneità con intenzione.',
       p3: 'Seguiamo di persona ogni matrimonio, insieme o con il nostro team di fiducia, tutti uniti da un’unica visione: osservare, interpretare e costruire un racconto autentico del vostro giorno.',
       photoAlts: {
