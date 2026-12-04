@@ -49,8 +49,7 @@ const fallback = await getImage({ src: desktopSrc, width: 1920, format: 'jpg' })
       aria-hidden="true"
     ></video>
   </div>
-  <!-- Sfumatura per leggere il titolo: misurata sui due video (04/12/2026), la prima parola rossa resta sopra 3:1 nel 95% dei fotogrammi -->
-  <div class="absolute inset-0 bg-gradient-to-t from-black via-black/65 to-black/35"></div>
+  <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/30"></div>
   <!-- Velo in alto: logo e menu restano leggibili anche sulle scene chiare del video -->
   <div class="pointer-events-none absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-black/60 to-transparent md:h-44" aria-hidden="true"></div>
 
@@ -88,7 +87,8 @@ const fallback = await getImage({ src: desktopSrc, width: 1920, format: 'jpg' })
   <div class="relative mx-auto flex w-full max-w-screen-2xl flex-col items-center px-5 pt-28 pb-14 text-center md:px-10 md:pb-20">
     <!-- Il titolo h1 comprende la tagline: è la frase con le parole chiave (fotografi, videomaker, Verona) -->
     <h1 class="flex flex-col items-center">
-      <span class="block text-display font-light tracking-title text-white uppercase">
+      <!-- Ombra morbida sulle lettere: le parole rosse restano leggibili sulle scene chiare senza scurire il video (proprietario, 04/12/2026) -->
+      <span class="block text-display font-light tracking-title text-white uppercase [text-shadow:0_0_20px_rgb(0_0_0/0.6),0_0_48px_rgb(0_0_0/0.4)]">
         {t.hero.title[0]}<br class="md:hidden" /> {t.hero.title[1]} <span class="text-accent">{t.hero.title[2]}</span><br />
         {t.hero.title[3]} <span class="text-accent">{t.hero.title[4]}</span>
       </span>
