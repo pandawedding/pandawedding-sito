@@ -35,12 +35,13 @@ const fallback = await getImage({ src: desktopSrc, width: 1920, format: 'jpg' })
         class="size-full object-cover"
       />
     </picture>
-    <!-- Montaggio in loop dai trailer dei film, tagli a tempo di musica: compare sopra la foto quando parte -->
+    <!-- Due montaggi in loop da più matrimoni, a visite alterne: compare sopra la foto quando parte.
+         Entrambi aprono con la stessa inquadratura del fermo immagine. {n} = 1 o 2, {c} = av1 / hevc / h264 -->
     <video
       id="hero-video"
       class="absolute inset-0 size-full object-cover opacity-0 transition-opacity duration-300 data-[playing]:opacity-100"
-      data-src-desktop="/videos/hero-reel-1080.mp4"
-      data-src-mobile="/videos/hero-reel-vertical.mp4"
+      data-src-desktop="/videos/hero-{n}-1080-{c}.mp4"
+      data-src-mobile="/videos/hero-{n}-vertical-{c}.mp4"
       muted
       loop
       playsinline
@@ -137,10 +138,49 @@ const fallback = await getImage({ src: desktopSrc, width: 1920, format: 'jpg' })
     const desktop = matchMedia('(min-width: 768px)').matches;
     video.muted = true;
     video.autoplay = true;
-    video.src = (desktop ? video.dataset.srcDesktop : video.dataset.srcMobile)!;
+    const src = (desktop ? video.dataset.srcDesktop : video.dataset.srcMobile)!.replace('{n}', heroVersion());
+    heroCodec(desktop).then((codec) => {
+      video.src = src.replace('{c}', codec);
+    });
     video.addEventListener('playing', () => video.toggleAttribute('data-playing', true), { once: true });
     pauseWhenHidden(video, document.getElementById('top')!);
     initSound(video);
+  }
+
+  // Versione del montaggio: la prima volta a caso, poi l'altra rispetto alla visita precedente.
+  // Salvata in localStorage ("hero"), solo 1 o 2: niente dati personali (vedi cookie policy)
+  function heroVersion() {
+    let last: string | null = null;
+    try {
+      last = localStorage.getItem('hero');
+    } catch {}
+    const next = last === '1' ? '2' : last === '2' ? '1' : Math.random() < 0.5 ? '1' : '2';
+    try {
+      localStorage.setItem('hero', next);
+    } catch {}
+    return next;
+  }
+
+  // Codec più leggero a parità di qualità che il dispositivo decodifica bene: AV1, poi HEVC, poi H.264 (tutti).
+  // Sul telefono AV1 e HEVC solo con decodifica hardware (powerEfficient), così non scalda e non scarica la batteria
+  async function heroCodec(desktop: boolean) {
+    const [width, height] = desktop ? [1920, 1080] : [1080, 1920];
+    const candidates = [
+      ['av1', 'av01.0.08M.10'],
+      ['hevc', 'hvc1.2.4.L123.B0'],
+    ];
+    for (const [codec, type] of candidates) {
+      const contentType = `video/mp4; codecs="${type}"`;
+      if (!video.canPlayType(contentType)) continue;
+      try {
+        const info = await navigator.mediaCapabilities.decodingInfo({
+          type: 'file',
+          video: { contentType, width, height, bitrate: 4_000_000, framerate: 25 },
+        });
+        if (info.supported && info.smooth && (desktop || info.powerEfficient)) return codec;
+      } catch {}
+    }
+    return 'h264';
   }
 
   // Audio su richiesta: si sente finché l'hero è in vista, poi sfuma e torna muto
