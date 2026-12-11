@@ -332,6 +332,9 @@ interface ServicesPdfCopy {
     notes: string;
     /** Dicitura fiscale in piccolo in fondo al listino (regime forfettario) */
     legal: [string, string];
+    /** Versione senza prezzi (npm run brochure:pdf, file …-no-prices): stessa pagina come semplice elenco */
+    listKicker: string;
+    listTitle: [string, string];
   };
 }
 
@@ -345,6 +348,8 @@ export const servicesPdf: Record<Lang, ServicesPdfCopy> = {
     prices: {
       kicker: 'Price list',
       title: ['Your offer,', 'made to measure'],
+      listKicker: 'Services & extras',
+      listTitle: ['Your wedding,', 'made to measure'],
       offerFor: 'Offer for',
       groups: [
         {
@@ -419,6 +424,8 @@ export const servicesPdf: Record<Lang, ServicesPdfCopy> = {
     prices: {
       kicker: 'Listino prezzi',
       title: ['La vostra offerta,', 'su misura'],
+      listKicker: 'Servizi ed extra',
+      listTitle: ['Il vostro matrimonio,', 'su misura'],
       offerFor: 'Offerta per',
       groups: [
         {

@@ -1,4 +1,4 @@
-// Brochure PDF di Servizi, FAQ e listino (EN e IT).
+// Brochure PDF di Servizi, FAQ e listino (EN e IT), più la versione senza prezzi (…-no-prices / …-senza-prezzi).
 // Uso: npm run brochure:pdf  →  file in brochure/ (esclusa da git, si invia di persona)
 // I prezzi sono campi compilabili: si apre il PDF in Edge o Acrobat, si scrive l'offerta del cliente
 // e si salva una copia. Valori di partenza facoltativi in brochure/listino.json (mai nel repository).
@@ -16,7 +16,13 @@ import fontkit from '@pdf-lib/fontkit';
 const root = resolve(import.meta.dirname, '..');
 const outDir = join(root, '.brochure-build');
 const pdfDir = join(root, 'brochure');
-const files = { en: 'PandA-Wedding-services-faq.pdf', it: 'PandA-Wedding-servizi-faq.pdf' };
+// Per ogni lingua: con il listino compilabile e senza prezzi (servizi ed extra come semplice elenco)
+const files = {
+  en: 'PandA-Wedding-services-faq.pdf',
+  it: 'PandA-Wedding-servizi-faq.pdf',
+  'en-list': 'PandA-Wedding-services-faq-no-prices.pdf',
+  'it-list': 'PandA-Wedding-servizi-faq-senza-prezzi.pdf',
+};
 
 // Prezzi di partenza facoltativi, per id del servizio: { "photography": "€ …", "client": "…" }
 const defaultsFile = join(pdfDir, 'listino.json');
@@ -58,6 +64,10 @@ for (const [lang, file] of Object.entries(files)) {
   const url = `http://127.0.0.1:${port}/brochure-pdf/${lang}/`;
   const base = ['--headless=new', '--disable-gpu', '--no-first-run', `--user-data-dir=${join(outDir, `.profile-${lang}`)}`, '--virtual-time-budget=15000'];
   await run([...base, '--no-pdf-header-footer', `--print-to-pdf=${pdf}`, url]);
+  if (lang.endsWith('-list')) {
+    console.log(`✓ ${pdf} (${Math.round(statSync(pdf).size / 1024)} KB)`);
+    continue; // senza prezzi: nessun campo da compilare
+  }
   // La pagina scrive le posizioni dei riquadri del listino in <script id="pdf-fields">
   const dom = await run([...base, '--dump-dom', url]);
   const json = dom.match(/<script type="application\/json" id="pdf-fields">(.*?)<\/script>/s)?.[1];
