@@ -12,6 +12,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } 
 import { extname, join, resolve } from 'node:path';
 import { PDFDocument, TextAlignment, rgb } from 'pdf-lib';
 import fontkit from '@pdf-lib/fontkit';
+import { josefinTtf } from './lib/josefin-ttf.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const outDir = join(root, '.brochure-build');
@@ -96,7 +97,7 @@ async function addFields(file, layout, lang) {
   // Josefin Sans come nella brochure, ma a peso fisso (400, da @fontsource): la versione variabile
   // nei campi veniva mostrata sottilissima e misurata male. Intera (subset: false) perché si possa scrivere qualsiasi lettera
   doc.registerFontkit(fontkit);
-  const font = await doc.embedFont(readFileSync(join(root, 'node_modules/@fontsource/josefin-sans/files/josefin-sans-latin-400-normal.woff2')), { subset: false });
+  const font = await doc.embedFont(josefinTtf(root), { subset: false });
   const form = doc.getForm();
   const pt = 0.75; // 1 px CSS = 0,75 pt PDF
   for (const f of layout.fields) {

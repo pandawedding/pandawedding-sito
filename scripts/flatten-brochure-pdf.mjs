@@ -5,6 +5,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { PDFDocument } from 'pdf-lib';
 import fontkit from '@pdf-lib/fontkit';
+import { josefinTtf } from './lib/josefin-ttf.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const files = process.argv.slice(2);
@@ -17,7 +18,7 @@ for (const file of files) {
   const doc = await PDFDocument.load(readFileSync(file));
   doc.registerFontkit(fontkit);
   // stesso font dei campi (vedi make-brochure-pdf.mjs); colori e dimensioni restano quelli di ogni campo
-  const font = await doc.embedFont(readFileSync(join(root, 'node_modules/@fontsource/josefin-sans/files/josefin-sans-latin-400-normal.woff2')), { subset: false });
+  const font = await doc.embedFont(josefinTtf(root), { subset: false });
   const form = doc.getForm();
   form.updateFieldAppearances(font);
   form.flatten();
