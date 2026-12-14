@@ -381,6 +381,10 @@ const instaHandle = '@' + new URL(insta).pathname.replaceAll('/', '');
         padding: 2mm 0;
         border-bottom: 1px solid var(--line);
       }
+      .price-row .slot.detail {
+        height: 5mm;
+        margin-top: 0.5mm;
+      }
       /* Versione senza prezzi: una colonna sola e un po' più di respiro, la pagina ha meno righe */
       .prices.list .price-group {
         margin-top: 10mm;
@@ -589,7 +593,7 @@ const instaHandle = '@' + new URL(insta).pathname.replaceAll('/', '');
       </h2>
       {!list && <div class="offer-for"><span>{p.prices.offerFor}</span><span class="slot" data-field="client" data-size="12"></span></div>}
       {
-        p.prices.groups.map((g) => (
+        p.prices.groups.map((g, gi) => (
           <div class="price-group">
             <p class="label">{g.title}</p>
             {g.items.map((item) => (
@@ -597,6 +601,8 @@ const instaHandle = '@' + new URL(insta).pathname.replaceAll('/', '');
                 <div>
                   <h3>{item.name}</h3>
                   <p>{item.text}</p>
+                  {/* Servizi principali: riga compilabile per i dettagli dell'offerta (es. "2 photographers…"), vuota di base */}
+                  {!list && gi === 0 && <span class="slot detail" data-field={`detail-${item.id}`} data-size="8.5"></span>}
                 </div>
                 {!list && <span class="slot" data-field={`price-${item.id}`} data-size="13" data-align="right"></span>}
               </div>

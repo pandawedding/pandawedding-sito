@@ -103,7 +103,8 @@ async function addFields(file, layout, lang) {
     const pageIndex = Math.floor(f.y / layout.pageHeight);
     const page = doc.getPage(pageIndex);
     const top = f.y - pageIndex * layout.pageHeight;
-    const inset = 12;
+    // le righe di dettaglio sotto i servizi restano allineate al testo della descrizione
+    const inset = f.name.startsWith('detail-') ? 0 : 12;
     const field = form.createTextField(`${lang}.${f.name}`);
     if (f.multiline) field.enableMultiline();
     field.setAlignment(f.align === 'right' ? TextAlignment.Right : TextAlignment.Left);
