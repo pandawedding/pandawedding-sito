@@ -347,9 +347,9 @@ export const servicesPdf: Record<Lang, ServicesPdfCopy> = {
     website: 'Website',
     prices: {
       kicker: 'Price list',
-      title: ['Your offer,', 'made to measure'],
+      title: ['Your offer,', 'tailored to you'],
       listKicker: 'Services & extras',
-      listTitle: ['Your wedding,', 'made to measure'],
+      listTitle: ['Your wedding,', 'tailored to you'],
       offerFor: 'Offer for',
       groups: [
         {
