@@ -14,7 +14,7 @@ export const ui = {
     htmlLocale: 'en_US',
     schemaLocale: 'en-US',
     skip: 'Skip to content',
-    homeTitle: 'Verona Wedding Photographer & Videographer | PandA Wedding',
+    homeTitle: 'Wedding Photographer & Videographer in Verona, Italy | PandA Wedding',
     description:
       'Wedding photographers and filmmakers based in Verona, Italy: editorial photography and cinematic wedding films, across Italy and at destination weddings.',
     tagline: 'Italian Wedding Photographers and Videographers based in Verona',

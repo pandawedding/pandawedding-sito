@@ -8,6 +8,8 @@ const diaries = defineCollection({
   schema: z.object({
     couple: z.string(),
     title: z.string(),
+    /** Titolo per Google e per la scheda del browser, non visibile nella pagina; se manca si usa title */
+    metaTitle: z.string().optional(),
     /** Etichetta location · stagione */
     label: z.string(),
     excerpt: z.string(),

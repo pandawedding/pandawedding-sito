@@ -1,10 +1,10 @@
 ---
-title: 'Sposarsi a Verona: luoghi, luce e consigli'
+title: 'Sposarsi a Verona: location, ville e consigli'
 urlSlug: verona
 area: Verona
 label: Verona · Guida
 excerpt: La città di Romeo e Giulietta, ma anche dell’Arena, dell’Adige e delle colline. Tutto quello che serve sapere per sposarsi a Verona, raccontato da due fotografi e videomaker che qui vivono e lavorano.
-metaDescription: "Romeo e Giulietta, l’Arena, l’Adige e le colline: guida per sposarsi a Verona, raccontata da due fotografi e videomaker che qui vivono e lavorano."
+metaDescription: "Sposarsi a Verona: location e ville, matrimonio civile in centro, luce e consigli pratici, da due fotografi e videomaker che qui vivono e lavorano."
 cover: ../../../assets/real-weddings/donya-kueni/36-bride-groom-dip-kiss-garden-fountain.jpg
 coverAlt: Il casqué degli sposi davanti alla fontana del giardino di Villa Arvedi
 order: 0
@@ -28,7 +28,7 @@ Il centro storico è patrimonio UNESCO, ed è raccolto: Piazza delle Erbe con i 
 
 ![Ponte Pietra sull’Adige a Verona](../../../assets/PORTFOLIO/0029-ponte-pietra-verona-adige-river.jpg)
 
-## Le cerimonie civili nei luoghi di Giulietta
+## Il matrimonio civile a Verona, nei luoghi di Giulietta
 
 Il Comune di Verona celebra i matrimoni civili in alcuni luoghi storici della città: la Casa di Giulietta, la sala affrescata del Museo degli Affreschi accanto alla Tomba di Giulietta, la Sala Arazzi di Palazzo Barbieri, a due passi dall’Arena, e la Cappella dei Notai.
 
@@ -43,11 +43,11 @@ Primavera e settembre sono i momenti più belli: aria tiepida, luce morbida e un
 
 Per i ritratti in centro il segreto è l’alba: piazze vuote, pietra che si accende di rosa, il fiume ancora fermo. La sera, invece, conviene salire a Castel San Pietro e guardare il sole calare sui tetti.
 
-## Le location intorno alla città
+## Location e ville per matrimoni intorno a Verona
 
 **Relais Fra Lorenzo.** Una villa sulla collina sopra il centro storico, con una terrazza panoramica sulla città. Prende il nome dal frate che, nella storia, sposò in segreto Romeo e Giulietta. Qui abbiamo raccontato il matrimonio di Daniel e Josiane: [guardate il loro film](/it/#films).
 
-**Villa Arvedi.** Una villa barocca sulle colline della Valpantena, a pochi minuti dalla città, tra cipressi e giardini all’italiana, con la Sala dei Titani affrescata per le cene più scenografiche. Qui abbiamo raccontato i matrimoni di Imani e John e di Jasmine e Daniel, che trovate tra i nostri [wedding film](/it/#films), e quello di Alina e Omrane: [leggete il loro diario](/it/real-weddings/alina-omrane/).
+**Villa Arvedi.** Una villa barocca sulle colline della Valpantena, a pochi minuti dalla città, tra cipressi e giardini all’italiana, con la Sala dei Titani affrescata per le cene più scenografiche. Qui abbiamo raccontato i matrimoni di Imani e John e di Jasmine e Daniel, che trovate tra i nostri [wedding film](/it/#films), quello di Alina e Omrane ([leggete il loro diario](/it/real-weddings/alina-omrane/)) e quello di Donya e Kueni ([leggete il loro diario](/it/real-weddings/donya-kueni/)).
 
 ![Il cortile di Villa Arvedi visto dal drone durante una cerimonia, tra cipressi e vigneti](../../../assets/real-weddings/alina-omrane/18-drone-view-ceremony-villa-arvedi-courtyard.jpg)
 ![La sposa nella Sala dei Titani di Villa Arvedi, tra i tavoli allestiti per la cena](../../../assets/real-weddings/alina-omrane/14-bride-hall-of-titans-villa-arvedi.jpg)

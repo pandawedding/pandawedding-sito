@@ -1,6 +1,7 @@
 ---
 couple: Alina e Omrane
 title: Alina e Omrane, Villa Arvedi
+metaTitle: 'Matrimonio a Villa Arvedi: Alina e Omrane'
 label: Villa Arvedi · Fine estate
 excerpt: Da Dubai a Verona per un luxury wedding tra gli affreschi della Sala dei Titani e il giardino all’italiana di Villa Arvedi. Un lavoro di squadra, curato in ogni immagine, fino ai fuochi d’artificio.
 metaDescription: "Da Dubai a Verona: un luxury wedding tra gli affreschi della Sala dei Titani e il giardino all’italiana di Villa Arvedi, fino ai fuochi d’artificio."

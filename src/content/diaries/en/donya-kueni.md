@@ -1,6 +1,7 @@
 ---
 couple: Donya & Kueni
 title: Donya & Kueni, Villa Arvedi
+metaTitle: 'Villa Arvedi Wedding: Donya & Kueni'
 label: Villa Arvedi · Early Autumn
 excerpt: A Persian ceremony in the courtyard of Villa Arvedi, a cake cutting in Nigerian dress, and two people who never stopped laughing. The story of a spontaneous, happy, perfect day.
 metaDescription: "A Persian ceremony in the courtyard of Villa Arvedi, a cake cutting in Nigerian dress and two people who never stopped laughing."

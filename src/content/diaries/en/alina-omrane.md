@@ -1,6 +1,7 @@
 ---
 couple: Alina & Omrane
 title: Alina & Omrane, Villa Arvedi
+metaTitle: 'Villa Arvedi Wedding: Alina & Omrane'
 label: Villa Arvedi · Late Summer
 excerpt: From Dubai to Verona for a luxury wedding among the frescoes of the Hall of the Titans and the Italian garden of Villa Arvedi. True teamwork, every frame considered, all the way to the fireworks.
 metaDescription: "From Dubai to Verona: a luxury wedding among the frescoes of the Hall of the Titans and the Italian garden of Villa Arvedi, all the way to the fireworks."

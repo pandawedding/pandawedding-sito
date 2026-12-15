@@ -15,7 +15,7 @@ interface Props {
 const { diary } = Astro.props;
 const { lang, slug } = diary;
 const t = ui[lang];
-const { title, excerpt, metaDescription } = diary.entry.data;
+const { title, metaTitle, excerpt, metaDescription } = diary.entry.data;
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const images = await Promise.all(
   diary.photos.slice(0, 10).map(async (src) => new URL((await getImage({ src, width: 1600, format: 'webp' })).src, Astro.site).href),
@@ -52,7 +52,7 @@ const schema = [
 ---
 
 <BaseLayout
-  title={`${title} — Real Wedding`}
+  title={metaTitle ?? `${title} — Real Wedding`}
   description={metaDescription ?? excerpt}
   ogType="article"
   ogImage={diary.cover}

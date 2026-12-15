@@ -1,10 +1,10 @@
 ---
-title: 'Getting married in Verona: places, light and tips'
+title: 'Getting married in Verona: wedding venues and tips'
 urlSlug: verona
 area: Verona
 label: Verona · Guide
 excerpt: The city of Romeo and Juliet, but also of the Arena, the Adige river and the hills. Everything you need to know about getting married in Verona, from two wedding photographers and videographers who live and work here.
-metaDescription: "Romeo and Juliet, the Arena, the Adige and the hills: a guide to getting married in Verona, from wedding photographers and videographers who live here."
+metaDescription: "Getting married in Verona: wedding venues, historic villas, civil ceremonies and the best light, from wedding photographers and videographers who live here."
 cover: ../../../assets/real-weddings/donya-kueni/36-bride-groom-dip-kiss-garden-fountain.jpg
 coverAlt: The groom dipping the bride for a kiss by the garden fountain of Villa Arvedi
 order: 0
@@ -26,7 +26,7 @@ The historic centre is a UNESCO World Heritage Site, and it is compact: Piazza d
 
 ![Ponte Pietra over the Adige river in Verona](../../../assets/PORTFOLIO/0029-ponte-pietra-verona-adige-river.jpg)
 
-## Civil ceremonies in Juliet’s places
+## Civil weddings in Verona, in Juliet’s places
 
 The Comune di Verona celebrates civil weddings in some of the city’s historic places: Juliet’s House, the frescoed hall of the Fresco Museum next to Juliet’s Tomb, the Tapestry Hall of Palazzo Barbieri, steps from the Arena, and the Notaries’ Chapel.
 
@@ -41,11 +41,11 @@ Spring and September are the most beautiful times: mild air, soft light and a li
 
 For portraits in the old town, the secret is sunrise: empty squares, stone glowing pink, the river still. In the evening, head up to Castel San Pietro and watch the sun go down over the rooftops.
 
-## Venues around the city
+## Wedding venues around Verona
 
 **Relais Fra Lorenzo.** A villa on the hill above the historic centre, with a panoramic terrace over the city. It is named after the friar who, in the story, secretly married Romeo and Juliet. This is where we told the story of Daniel and Josiane’s wedding: [watch their film](/#films).
 
-**Villa Arvedi.** A Baroque villa in the hills of Valpantena, a few minutes from the city, among cypresses and Italian gardens, with the frescoed Hall of the Titans for the most spectacular dinners. This is where we told the weddings of Imani and John and of Jasmine and Daniel, which you can find among our [wedding films](/#films), and that of Alina and Omrane: [read their diary](/real-weddings/alina-omrane/).
+**Villa Arvedi.** A Baroque villa in the hills of Valpantena, a few minutes from the city, among cypresses and Italian gardens, with the frescoed Hall of the Titans for the most spectacular dinners. This is where we told the weddings of Imani and John and of Jasmine and Daniel, which you can find among our [wedding films](/#films), that of Alina and Omrane ([read their diary](/real-weddings/alina-omrane/)) and that of Donya and Kueni ([read their diary](/real-weddings/donya-kueni/)).
 
 ![Drone view of the Villa Arvedi courtyard during a ceremony, among cypresses and vineyards](../../../assets/real-weddings/alina-omrane/18-drone-view-ceremony-villa-arvedi-courtyard.jpg)
 ![The bride in the Hall of the Titans at Villa Arvedi, among the tables set for dinner](../../../assets/real-weddings/alina-omrane/14-bride-hall-of-titans-villa-arvedi.jpg)
