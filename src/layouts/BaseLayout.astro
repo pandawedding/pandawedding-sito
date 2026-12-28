@@ -71,7 +71,13 @@ const itPath = lang === 'en' ? alternates.it : undefined;
             var first = (navigator.languages && navigator.languages[0]) || navigator.language || '';
             var bot = /bot|crawl|spider|slurp|preview|lighthouse/i.test(navigator.userAgent);
             if (!bot && (pref === 'it' || (!pref && /^it\b/i.test(first)))) {
-              location.replace(itPath + location.hash.replace('#diary/', '#diario/'));
+              // Si conservano i parametri del link (UTM). Il cambio di pagina cancella il referrer:
+              // il sito di provenienza (solo il dominio, vuoto se diretto) passa in ?from=, letto e tolto da analytics.ts
+              var params = new URLSearchParams(location.search);
+              var from = document.referrer ? new URL(document.referrer).hostname : '';
+              if (from !== location.hostname) params.set('from', from);
+              var query = params.toString();
+              location.replace(itPath + (query ? '?' + query : '') + location.hash.replace('#diary/', '#diario/'));
             }
           } catch (e) {}
         </script>

@@ -29,6 +29,18 @@ if (import.meta.env.DEV && !KEY) {
   );
 }
 
+// Arrivo dal passaggio automatico all'italiano (BaseLayout.astro): ?from= porta il dominio di provenienza,
+// perso con il cambio di pagina. Si toglie dall'indirizzo e si ridà a PostHog come referrer. Niente viene salvato.
+const pageUrl = new URL(location.href);
+const from = pageUrl.searchParams.get('from');
+if (from !== null) {
+  pageUrl.searchParams.delete('from');
+  history.replaceState(history.state, '', pageUrl);
+  if (/^[a-z0-9.-]*$/i.test(from)) {
+    Object.defineProperty(document, 'referrer', { value: from && `https://${from}/`, configurable: true });
+  }
+}
+
 export const getConsent = (): Consent | null => {
   try {
     const v = localStorage.getItem(STORAGE);
