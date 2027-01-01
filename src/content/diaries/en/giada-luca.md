@@ -36,14 +36,14 @@ One last look out at the garden, still in her satin robe. Before slipping into h
 
 Long sleeves in embroidered lace and a skirt of the lightest organza: Giada's dress was made for a late-May day. Romantic, never over the top.
 
-![Floral details at the ceremony](../../../assets/real-weddings/giada-luca/07-ceremony-floral-details.jpg)
-![The ceremony aisle lined with trees](../../../assets/real-weddings/giada-luca/08-ceremony-aisle-trees.jpg)
-![The bride's wedding dress coming together](../../../assets/real-weddings/giada-luca/09-bride-wedding-dress-getting-ready.jpg)
-![Portrait of the bride in her wedding dress](../../../assets/real-weddings/giada-luca/10-bride-portrait-wedding-dress.jpg)
+![Close-up of the lace sleeve and organza skirt of the bride's dress](../../../assets/real-weddings/giada-luca/07-bride-lace-sleeve-wedding-dress.jpg)
+![Bridesmaids moved as they see the bride in her dress for the first time](../../../assets/real-weddings/giada-luca/08-bridesmaids-first-look-bride.jpg)
+![Ceremony aisle under the trees, with wooden chairs, flowers and ribbons](../../../assets/real-weddings/giada-luca/09-ceremony-aisle-wooden-chairs-trees.jpg)
+![Ceremony chair decorated with white and blue flowers and long ribbons](../../../assets/real-weddings/giada-luca/10-ceremony-chair-flowers-ribbons.jpg)
 
 Before he saw Giada, Luca made time for his mom. A quiet hug, caught in black and white, that says more than any speech could.
 
-![Bridesmaids moved to tears](../../../assets/real-weddings/giada-luca/11-bridesmaids-tears-emotion.jpg)
+![The groom hugging his mother before the ceremony, in black and white](../../../assets/real-weddings/giada-luca/11-groom-hugging-mother-black-white.jpg)
 
 ## Down the aisle
 
@@ -58,14 +58,14 @@ Hand in hand with her dad, holding a bouquet of pastel peonies and lisianthus, G
 
 This was anything but a by-the-book reception. A crowd of close friends, sky-high energy and a dance floor that never emptied turned the evening into a night to remember.
 
-![Bride and groom at sunset at Villa La Favorita](../../../assets/real-weddings/giada-luca/16-bride-groom-sunset.jpg)
-![Portrait of the bride and groom](../../../assets/real-weddings/giada-luca/17-bride-groom-portrait.jpg)
+![Wedding seating chart on an old wooden door in the garden](../../../assets/real-weddings/giada-luca/16-wedding-seating-chart-wooden-door.jpg)
+![The brick facade and columns of Villa La Favorita](../../../assets/real-weddings/giada-luca/17-villa-la-favorita-brick-facade.jpg)
 ![The newlyweds reflected in the rearview mirror of a car, in front of friends filming them on their phones](../../../assets/real-weddings/giada-luca/18-bride-groom-rearview-mirror-guests.jpg)
-![Villa La Favorita at sunset](../../../assets/real-weddings/giada-luca/20-villa-la-favorita-sunset.jpg)
-![Reception tables set in the garden](../../../assets/real-weddings/giada-luca/21-reception-tables-garden.jpg)
-![A moment from the party](../../../assets/real-weddings/giada-luca/22-wedding-party-moment.jpg)
-![Wedding guests portrait](../../../assets/real-weddings/giada-luca/23-wedding-guests-portrait.jpg)
-![The party winding down](../../../assets/real-weddings/giada-luca/24-wedding-party-end-of-night.jpg)
+![Smiling portrait of the bride and groom at Villa La Favorita](../../../assets/real-weddings/giada-luca/20-bride-groom-portrait-villa-la-favorita.jpg)
+![The bride and her bridesmaids laughing along the gravel path of the villa](../../../assets/real-weddings/giada-luca/21-bride-bridesmaids-laughing-gravel-path.jpg)
+![Place setting with a knotted sage green napkin and the wedding menu](../../../assets/real-weddings/giada-luca/22-place-setting-sage-napkin-menu.jpg)
+![Framed table sign next to a candle and small glass vases](../../../assets/real-weddings/giada-luca/23-framed-table-sign-candle.jpg)
+![Aerial view of the reception tables in the garden of Villa La Favorita](../../../assets/real-weddings/giada-luca/24-aerial-view-reception-tables-garden.jpg)
 
 > Villa La Favorita proved to be the perfect choice for couples who want a refined setting that still makes room for a genuine, spontaneous party.
 
@@ -76,25 +76,25 @@ As the sun dipped lower, the villa changed its pace. Between the garden tables, 
 ![Bride and groom walking together through the garden](../../../assets/real-weddings/giada-luca/25-bride-groom-walking-garden.jpg)
 ![The bride with her friends in the villa garden](../../../assets/real-weddings/giada-luca/26-bride-friends-villa-garden.jpg)
 ![Dinner table set in the garden](../../../assets/real-weddings/giada-luca/27-dinner-table-garden.jpg)
-![View of the villa and its garden](../../../assets/real-weddings/giada-luca/28-villa-la-favorita-garden.jpg)
+![Drone view of Villa La Favorita with the reception tables on the lawn](../../../assets/real-weddings/giada-luca/28-drone-view-villa-la-favorita-reception.jpg)
 ![The bride celebrating at sunset](../../../assets/real-weddings/giada-luca/29-bride-celebrating-sunset.jpg)
-![The newlyweds partying outdoors](../../../assets/real-weddings/giada-luca/30-bride-groom-outdoor-party.jpg)
+![The bride and groom among the tables of the garden reception, in black and white](../../../assets/real-weddings/giada-luca/30-bride-groom-garden-reception-black-white.jpg)
 
 The light turned warm, then soft. Around the tables came toasts, small gestures and that easy closeness that makes a wedding dinner feel truly personal.
 
-![Reception scene at sunset](../../../assets/real-weddings/giada-luca/31-wedding-reception-sunset.jpg)
+![Wedding cakes with berries on golden stands, in the candlelight](../../../assets/real-weddings/giada-luca/31-wedding-cakes-berries-candlelight.jpg)
 
 ## The cake cutting (and a little more)
 
 With sparklers lighting up the night and glasses raised all around, Giada and Luca's cake cutting turned into something much bigger than a tradition. Right then, one of their friends got down on one knee and proposed, in front of everyone. A second of stunned silence, then the whole place erupted. A magical moment out of nowhere, and one that made the night even more unforgettable, for the couple and for everyone lucky enough to be there.
 
-![Bride and groom during the reception](../../../assets/real-weddings/giada-luca/32-bride-groom-reception.jpg)
-![Guests celebrating together](../../../assets/real-weddings/giada-luca/33-wedding-guests-celebrating.jpg)
+![The bride and groom toasting at the cake table, among flowers and candles](../../../assets/real-weddings/giada-luca/32-bride-groom-toast-cake-table.jpg)
+![A friend of the couple proposing on one knee in front of the wedding guests](../../../assets/real-weddings/giada-luca/33-surprise-proposal-wedding-guests.jpg)
 
 By the time night fell, nothing felt staged anymore. Just music, hugs, dancing and the joy of a day lived to the fullest.
 
-![The couple celebrating late into the evening](../../../assets/real-weddings/giada-luca/34-bride-groom-celebrating-evening.jpg)
-![Last dances with friends](../../../assets/real-weddings/giada-luca/35-last-dances-friends.jpg)
+![The bride and groom kissing among friends in heart-shaped sunglasses](../../../assets/real-weddings/giada-luca/34-bride-groom-kiss-friends-heart-sunglasses.jpg)
+![The groom lifted into the air by his friends during the party](../../../assets/real-weddings/giada-luca/35-groom-lifted-by-friends-party.jpg)
 ![A friend dancing under the brick vaults, in black and white](../../../assets/real-weddings/giada-luca/36-guest-dancing-brick-vaults-black-white.jpg)
 ![Friends in sunglasses dancing around the couple, in black and white](../../../assets/real-weddings/giada-luca/37-friends-sunglasses-dancing-black-white.jpg)
 ![The bride and groom's first dance surrounded by their guests](../../../assets/real-weddings/giada-luca/38-bride-groom-first-dance-guests.jpg)
