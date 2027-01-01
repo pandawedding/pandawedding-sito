@@ -34,7 +34,7 @@ export const legal: Record<LegalPage, Record<Lang, LegalCopy>> = {
     it: {
       title: 'Privacy policy',
       description: 'Come PandA Wedding tratta i dati personali di chi visita il sito e ci contatta.',
-      updated: 'Ultimo aggiornamento: 30 novembre 2026',
+      updated: 'Ultimo aggiornamento: 1 gennaio 2027',
       intro:
         'Questa informativa spiega quali dati personali raccogliamo quando visitate il sito o ci scrivete, perché lo facciamo e quali diritti avete, ai sensi del Regolamento europeo 2016/679 (GDPR).',
       sections: [
@@ -45,7 +45,7 @@ export const legal: Record<LegalPage, Record<Lang, LegalCopy>> = {
         {
           title: 'Quali dati raccogliamo',
           body: [
-            '— Dati che ci inviate voi: nome, email, data e luogo del matrimonio, telefono, wedding planner e messaggio, quando compilate il modulo contatti; nome, luogo del matrimonio ed email, quando chiedete di vedere un film completo; la sola email, quando chiedete la brochure; quello che ci scrivete per email o WhatsApp.',
+            '— Dati che ci inviate voi: nome, email, data e luogo del matrimonio, telefono, wedding planner e messaggio, quando compilate il modulo contatti; nome, luogo del matrimonio, telefono ed email, quando chiedete di vedere un film completo; email e telefono, quando chiedete la brochure; quello che ci scrivete per email o WhatsApp.',
             '— Dati tecnici di navigazione: indirizzo IP, tipo di browser e pagine visitate, registrati automaticamente dai server che ospitano il sito per farlo funzionare e proteggerlo.',
             '— Statistiche di visita, solo se le accettate nel banner dei cookie: pagine viste, provenienza della visita, scorrimento della pagina, click sui bottoni principali ed eventuali errori tecnici della pagina. Non inviamo mai a questo servizio nome, email o telefono.',
           ],
@@ -104,7 +104,7 @@ export const legal: Record<LegalPage, Record<Lang, LegalCopy>> = {
     en: {
       title: 'Privacy policy',
       description: 'How PandA Wedding handles the personal data of people who visit the website and contact us.',
-      updated: 'Last updated: 30 November 2026',
+      updated: 'Last updated: 1 January 2027',
       intro:
         'This policy explains which personal data we collect when you visit the website or write to us, why we do it and what your rights are, under the EU General Data Protection Regulation 2016/679 (GDPR).',
       sections: [
@@ -115,7 +115,7 @@ export const legal: Record<LegalPage, Record<Lang, LegalCopy>> = {
         {
           title: 'What data we collect',
           body: [
-            '— Data you send us: name, email, wedding date and location, phone, wedding planner and message, when you fill in the contact form; names, wedding location and email, when you ask to see a full film; only your email, when you ask for the brochure; whatever you write to us by email or WhatsApp.',
+            '— Data you send us: name, email, wedding date and location, phone, wedding planner and message, when you fill in the contact form; names, wedding location, phone and email, when you ask to see a full film; email and phone, when you ask for the brochure; whatever you write to us by email or WhatsApp.',
             '— Technical browsing data: IP address, browser type and pages visited, recorded automatically by the servers hosting the website to run and protect it.',
             '— Visit statistics, only if you accept them in the cookie banner: pages viewed, where the visit came from, page scrolling, clicks on the main buttons and any technical errors on the page. We never send your name, email or phone to this service.',
           ],

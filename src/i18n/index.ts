@@ -66,7 +66,7 @@ export const ui = {
       where: 'Where',
       wherePlaceholder: 'Villa, city or region',
       submit: 'Request a full film',
-      sent: 'Thank you! We’ll privately send you a full film by email, very soon.',
+      sent: 'Thank you! We’ll privately send you a full film by email or WhatsApp, very soon.',
     },
     portfolio: {
       kicker: 'Portfolio Photo',
@@ -136,10 +136,10 @@ export const ui = {
       teaser: 'Just looking? Get the brochure',
       kicker: 'Brochure',
       title: ['Just looking?', 'That’s fine.'],
-      text: 'No long forms, no commitment. Just your email, and we’ll send you our brochure: how we work, a few stories we love and everything you need to start dreaming.',
+      text: 'No long forms, no commitment. Just your email and phone number, and we’ll send you our brochure: how we work, a few stories we love and everything you need to start dreaming.',
       submit: 'Send me the brochure',
       sent: 'Thank you! We’ll send you the brochure personally, very soon.',
-      privacy: 'We’ll only use your email to send you the brochure.',
+      privacy: 'We’ll only use your email and number to send you the brochure and get in touch on WhatsApp.',
     },
     footer: { menu: 'Footer menu', claim: 'Stories made to be felt', services: 'Wedding photography & video services', guides: 'Wedding guides', vat: 'VAT no.' },
     consent: {
@@ -236,7 +236,7 @@ export const ui = {
       where: 'Dove',
       wherePlaceholder: 'Villa, città o regione',
       submit: 'Richiedi un film completo',
-      sent: 'Grazie! Vi mandiamo in privato un film completo via email, a brevissimo.',
+      sent: 'Grazie! Vi mandiamo in privato un film completo via email o WhatsApp, a brevissimo.',
     },
     portfolio: {
       kicker: 'Portfolio foto',
@@ -305,10 +305,10 @@ export const ui = {
       teaser: 'Solo curiosi? Richiedete la brochure',
       kicker: 'Brochure',
       title: ['Siete qui solo per curiosare?', 'Va benissimo.'],
-      text: 'Niente moduli lunghi, nessun impegno. Basta la vostra email e vi mandiamo la brochure: come lavoriamo, alcune storie che amiamo e tutto quello che serve per iniziare a sognare.',
+      text: 'Niente moduli lunghi, nessun impegno. Bastano la vostra email e il telefono, e vi mandiamo la brochure: come lavoriamo, alcune storie che amiamo e tutto quello che serve per iniziare a sognare.',
       submit: 'Mandatemi la brochure',
       sent: 'Grazie! Vi mandiamo la brochure di persona, a brevissimo.',
-      privacy: 'Useremo la vostra email solo per inviarvi la brochure.',
+      privacy: 'Useremo email e telefono solo per inviarvi la brochure e sentirci su WhatsApp.',
     },
     footer: { menu: 'Menu footer', claim: 'Storie da vivere', services: 'Servizi foto e video per matrimoni', guides: 'Guide al matrimonio', vat: 'P.IVA' },
     consent: {

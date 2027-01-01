@@ -114,7 +114,7 @@ const fields = [
         </div>
       </form>
 
-      <!-- Brochure: dopo il form, per chi non è ancora pronto a scrivere; basta l'email -->
+      <!-- Brochure: dopo il form, per chi non è ancora pronto a scrivere; bastano email e telefono -->
       <form
         id="brochure"
         class="reveal mt-10 scroll-mt-28 rounded-[6px] bg-bg-raised p-5 md:mt-14 md:p-8"
@@ -131,8 +131,8 @@ const fields = [
           {t.brochure.title[0]} <span class="text-accent">{t.brochure.title[1]}</span>
         </h3>
         <p class="mt-2 text-sm leading-relaxed font-light text-fg-muted md:mt-3 md:text-base">{t.brochure.text}</p>
-        <div class="mt-4 flex flex-col gap-3 md:mt-6 sm:flex-row md:flex-col xl:flex-row">
-          <label class="flex-1">
+        <div class="mt-4 grid items-start gap-3 sm:grid-cols-2 md:mt-6 md:grid-cols-1 xl:grid-cols-2">
+          <label>
             <span class="sr-only">Email</span>
             <input
               name="email"
@@ -145,11 +145,24 @@ const fields = [
             />
             <p id="err-brochure-email" class="field-error mt-2" hidden></p>
           </label>
+          <label>
+            <span class="sr-only">{t.contact.fields.phone[0]}</span>
+            <input
+              name="phone"
+              type="tel"
+              required
+              placeholder={t.contact.fields.phone[1]}
+              autocomplete="tel"
+              aria-describedby="err-brochure-phone"
+              class="field"
+            />
+            <p id="err-brochure-phone" class="field-error mt-2" hidden></p>
+          </label>
           <!-- Honeypot antispam: invisibile alle persone -->
           <label class="absolute -left-[9999px]" aria-hidden="true">
             Company <input name="company" type="text" tabindex="-1" autocomplete="off" />
           </label>
-          <button type="submit" class="btn btn-ghost justify-center" data-track="cta_click" data-label="brochure" data-position="contact">
+          <button type="submit" class="btn btn-ghost justify-center sm:col-span-2 md:col-span-1 xl:col-span-2" data-track="cta_click" data-label="brochure" data-position="contact">
             {t.brochure.submit} <span class="arrow" aria-hidden="true">→</span>
           </button>
         </div>
@@ -293,15 +306,15 @@ const fields = [
     }
   });
 
-  // Richiesta brochure: solo l'email, stesso endpoint dei contatti con type "brochure"
+  // Richiesta brochure: email e telefono, stesso endpoint dei contatti con type "brochure"
   const brochure = document.getElementById('brochure') as HTMLFormElement;
   const brochureStatus = brochure.querySelector<HTMLElement>('[data-form-status]')!;
   liveCheck(brochure);
   brochure.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const email = brochure.querySelector<HTMLInputElement>('input[name="email"]')!;
-    if (!check(email, brochure)) {
-      email.focus();
+    const invalid = [...brochure.querySelectorAll<Field>('input[required]')].filter((el) => !check(el, brochure));
+    if (invalid.length) {
+      invalid[0].focus();
       return;
     }
     const button = brochure.querySelector<HTMLButtonElement>('button[type="submit"]')!;

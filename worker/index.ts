@@ -1,6 +1,6 @@
 // Worker di Cloudflare davanti ai file statici: gestisce solo /api/* e /ingest/* (vedi run_worker_first in wrangler.jsonc).
 // POST /api/contact: richiesta dal form contatti (type "inquiry"), della brochure (type "brochure")
-// o di un film completo dal riquadro dei Wedding Films (type "film": nomi, luogo, email e film scelto),
+// o di un film completo dal riquadro dei Wedding Films (type "film": nomi, luogo, telefono, email e film scelto),
 // inviata ai titolari con Resend. Nessun dato personale nei log.
 
 interface Env {
@@ -25,6 +25,19 @@ const FIELDS = [
   ['message', 'Messaggio'],
 ] as const;
 type FieldName = (typeof FIELDS)[number][0];
+
+// Link diretto alla chat WhatsApp, solo se il prefisso è certo: +…, 00…, oppure un cellulare italiano (3xx…)
+function whatsappLine(phone: string): string {
+  const digits = phone.replace(/\(0\)/g, '').replace(/\D/g, '');
+  const number = phone.trim().startsWith('+')
+    ? digits
+    : digits.startsWith('00')
+      ? digits.slice(2)
+      : /^3\d{8,9}$/.test(digits)
+        ? `39${digits}`
+        : '';
+  return /^[1-9]\d{7,14}$/.test(number) ? `\nWhatsApp: https://wa.me/${number}` : '';
+}
 
 const json = (status: number, body: Record<string, unknown>) =>
   new Response(JSON.stringify(body), {
@@ -71,6 +84,7 @@ async function handleContact(request: Request, env: Env): Promise<Response> {
   if (!EMAIL_RE.test(f.email)) return json(400, { error: 'email' });
   // Form contatti: obbligatori nomi, email, location, data e telefono; planner e messaggio facoltativi
   if (type === 'inquiry' && (!f.names || !f.venue || !f.date || !f.phone)) return json(400, { error: 'required' });
+  // Film e brochure: il telefono è obbligatorio nei riquadri; qui non blocca, per non perdere chi ha ancora aperta la pagina vecchia
   if (type === 'film' && (!f.names || !f.venue)) return json(400, { error: 'required' });
 
   if (!env.RESEND_API_KEY) {
@@ -85,18 +99,20 @@ async function handleContact(request: Request, env: Env): Promise<Response> {
       : type === 'film'
         ? `Richiesta film completo: ${f.names} · ${f.venue}${film ? ` · ${film}` : ''}`
         : `Nuova richiesta: ${f.names} · ${f.venue}${f.date ? ` · ${f.date}` : ''}`;
+  const phone = `Telefono: ${f.phone || 'non indicato'}${whatsappLine(f.phone)}`;
   const text =
     type === 'brochure'
-      ? `Richiesta della brochure dal sito (pagina in ${language}).\n\nEmail: ${f.email}\n\nLa brochure va inviata di persona: rispondi a questa email.`
+      ? `Richiesta della brochure dal sito (pagina in ${language}).\n\n${phone}\nEmail: ${f.email}\n\nLa brochure va inviata di persona: scrivi su WhatsApp o rispondi a questa email.`
       : type === 'film'
         ? `Richiesta di un film completo dal riquadro "Watch a full film" (pagina in ${language}).\n\n` +
-          `Nomi: ${f.names}\nDove si sposano: ${f.venue}\nEmail: ${f.email}\n` +
+          `Nomi: ${f.names}\nDove si sposano: ${f.venue}\n${phone}\nEmail: ${f.email}\n` +
           (film ? `Film scelto: ${film}\n` : 'Film scelto: nessuno in particolare (uno simile al loro matrimonio)\n') +
-          `\nRispondi a questa email per mandare il link privato del film.`
+          `\nScrivi su WhatsApp o rispondi a questa email per mandare il link privato del film.`
       : `Nuova richiesta dal form contatti del sito (pagina in ${language}).\n\n` +
         FIELDS.filter(([name]) => name !== 'message' && f[name])
           .map(([name, label]) => `${label}: ${f[name]}`)
           .join('\n') +
+        whatsappLine(f.phone) +
         (f.message ? `\n\nMessaggio:\n${f.message}` : '\n\nNessun messaggio.') +
         `\n\nRispondi a questa email per scrivere direttamente alla coppia.`;
 
